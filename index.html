@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Turkiye Multi-City Hotel Reservation Studio — 8 Distinct Formats</title>
+  <title>Turkiye Multi-City Hotel Reservation Studio — Embassy Format</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
@@ -25,6 +25,15 @@
       background: #ffffff;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
       border: 1px solid #cbd5e1;
+    }
+    .embassy-stamp {
+      display: inline-block;
+      border: 2px solid currentColor;
+      border-radius: 6px;
+      padding: 6px 12px;
+      text-align: center;
+      transform: rotate(-2deg);
+      opacity: 0.9;
     }
     @media print {
       @page {
@@ -68,9 +77,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-extrabold tracking-tight">Turkiye Reservation Studio</h1>
-            <span class="text-[10px] font-bold uppercase bg-slate-800 text-amber-300 border border-slate-700 px-2 py-0.5 rounded">8 Unique Formats</span>
+            <span class="text-[10px] font-bold uppercase bg-slate-800 text-amber-300 border border-slate-700 px-2 py-0.5 rounded">Embassy Format · 8 Layouts</span>
           </div>
-          <p class="text-[11px] text-slate-400">Every Hotel Has a Different Layout · Local & City Hotels · USD ($)</p>
+          <p class="text-[11px] text-slate-400">Different Format Per Hotel · Local & City Stays · Official Stamp · USD ($)</p>
         </div>
       </div>
 
@@ -118,7 +127,7 @@
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">2. Logo & Property Photo</h2>
-          <span id="layout-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Format #1: Top-Bar Table</span>
+          <span id="layout-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Format #1: Consular Ledger</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -229,12 +238,11 @@
   </main>
 
   <script>
-    // 8 distinct layouts — one unique format per hotel
     const PROPERTIES = [
       {
         id: 'ist-sura',
-        layoutId: 'fmt_istanbul_grid',
-        layoutLabel: 'Format #1: Top-Bar Table',
+        layoutId: 'fmt_istanbul_consular',
+        layoutLabel: 'Format #1: Consular Ledger',
         city: 'Istanbul',
         isLocal: false,
         name: 'Sura Hagia Sophia Hotel',
@@ -246,7 +254,7 @@
         phone: '+90 212 522 32 00',
         email: 'reservations@surahotels.com',
         license: 'TR-34-12904',
-        address: 'Alemdar Mah. Ticarethane Sok. No: 10, Sultanahmet, Fatih, 34122 Istanbul',
+        address: 'Alemdar Mah. Ticarethane Sok. No: 10, Sultanahmet, Fatih, 34122 Istanbul, Turkiye',
         img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'
       },
       {
@@ -264,13 +272,13 @@
         phone: '+90 384 271 30 20',
         email: 'stay@sultancavesuites.com',
         license: 'TR-50-08421',
-        address: 'Aydinli Mah. Aydinli Sok. No: 40, Goreme, 50180 Nevsehir',
+        address: 'Aydinli Mah. Aydinli Sok. No: 40, Goreme, 50180 Nevsehir, Turkiye',
         img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'ant-akra',
-        layoutId: 'fmt_antalya_split_hero',
-        layoutLabel: 'Format #3: Dark Banner + Photo Left',
+        layoutId: 'fmt_antalya_banner_left',
+        layoutLabel: 'Format #3: Banner + Photo Left',
         city: 'Antalya',
         isLocal: false,
         name: 'Akra Hotel Lara Coast',
@@ -282,13 +290,13 @@
         phone: '+90 242 310 99 99',
         email: 'booking@akrahotels.com',
         license: 'TR-07-19402',
-        address: 'Sirinyali Mah. Lara Cad. No: 24, Muratpasa, 07160 Antalya',
+        address: 'Sirinyali Mah. Lara Cad. No: 24, Muratpasa, 07160 Antalya, Turkiye',
         img: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'trab-konak',
         layoutId: 'fmt_trabzon_twin_slip',
-        layoutLabel: 'Format #4: Dashed Twin-Column Slip',
+        layoutLabel: 'Format #4: Twin-Column Local Sheet',
         city: 'Trabzon',
         isLocal: true,
         name: 'Karadeniz Local Konak & Stay',
@@ -300,13 +308,13 @@
         phone: '+90 462 326 80 00',
         email: 'frontdesk@karadenizkonak.tr',
         license: 'TR-61-04912',
-        address: 'Kemerkaya Mah. Kahramanmaras Cad. No: 18, Ortahisar, 61100 Trabzon',
+        address: 'Kemerkaya Mah. Kahramanmaras Cad. No: 18, Ortahisar, 61100 Trabzon, Turkiye',
         img: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'bursa-almira',
         layoutId: 'fmt_bursa_timeline_strip',
-        layoutLabel: 'Format #5: Horizontal Stay Strip',
+        layoutLabel: 'Format #5: Stay Strip + Detail Grid',
         city: 'Bursa',
         isLocal: true,
         name: 'Almira Thermal & City Hotel',
@@ -318,13 +326,13 @@
         phone: '+90 224 250 20 20',
         email: 'res@almirahotel.com',
         license: 'TR-16-07384',
-        address: 'Ulubatli Hasan Bulvari No: 5, Osmangazi, 16200 Bursa',
+        address: 'Ulubatli Hasan Bulvari No: 5, Osmangazi, 16200 Bursa, Turkiye',
         img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'konya-seljuk',
         layoutId: 'fmt_konya_memo_ledger',
-        layoutLabel: 'Format #6: Formal Memo + Invoice Box',
+        layoutLabel: 'Format #6: Formal Memo + Tariff Box',
         city: 'Konya',
         isLocal: true,
         name: 'Seljuk Local Guest House',
@@ -336,13 +344,13 @@
         phone: '+90 332 221 44 00',
         email: 'reservations@seljukpalace.tr',
         license: 'TR-42-06118',
-        address: 'Aziziye Mah. Nalcacili Cad. No: 32, Selcuklu, 42060 Konya',
+        address: 'Aziziye Mah. Nalcacili Cad. No: 32, Selcuklu, 42060 Konya, Turkiye',
         img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'izmir-efes',
         layoutId: 'fmt_izmir_side_summary',
-        layoutLabel: 'Format #7: Side-by-Side Summary Card',
+        layoutLabel: 'Format #7: Side-by-Side Embassy Card',
         city: 'Izmir',
         isLocal: false,
         name: 'Swissotel Buyuk Efes Izmir',
@@ -354,13 +362,13 @@
         phone: '+90 232 414 00 00',
         email: 'izmir.res@swissotel.com',
         license: 'TR-35-11029',
-        address: 'Gaziosmanpasa Bulvari No: 1, Alsancak, Konak, 35210 Izmir',
+        address: 'Gaziosmanpasa Bulvari No: 1, Alsancak, Konak, 35210 Izmir, Turkiye',
         img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80'
       },
       {
         id: 'ank-latanya',
         layoutId: 'fmt_ankara_ledger_footer',
-        layoutLabel: 'Format #8: Double-Line Ledger Sheet',
+        layoutLabel: 'Format #8: Double-Line Embassy Sheet',
         city: 'Ankara',
         isLocal: false,
         name: 'Latanya Hotel Kavaklidere',
@@ -372,7 +380,7 @@
         phone: '+90 312 417 50 50',
         email: 'ankara@latanyahotel.com',
         license: 'TR-06-05193',
-        address: 'Buklum Sok. No: 1, Kavaklidere, Cankaya, 06680 Ankara',
+        address: 'Buklum Sok. No: 1, Kavaklidere, Cankaya, 06680 Ankara, Turkiye',
         img: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=700&q=80'
       }
     ];
@@ -456,6 +464,31 @@
       return `<div class="${sizeClass} rounded-lg flex items-center justify-center font-extrabold text-white text-sm shrink-0 shadow-sm" style="background-color:${currentHotel.accent}">${initials}</div>`;
     }
 
+    function getEmbassyStampHtml(s) {
+      return `
+        <div class="embassy-stamp" style="color:${currentHotel.accent}; background-color:${currentHotel.softBg}">
+          <span class="block text-[9px] font-extrabold uppercase tracking-widest">Authorized Hotel Stamp</span>
+          <span class="block text-[11px] font-extrabold uppercase mt-0.5">${currentHotel.name}</span>
+          <span class="block text-[9px] font-mono-code">${currentHotel.city.toUpperCase()} · ${s.ref}</span>
+        </div>
+      `;
+    }
+
+    function getEmbassyTermsHtml() {
+      return `
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-end justify-between gap-4 text-[10px] text-slate-600">
+          <div class="space-y-0.5 max-w-[68%]">
+            <p class="font-bold text-slate-800 uppercase">Embassy / Consular Submission Note</p>
+            <p>• Reservation confirmed for the stated guest and travel dates; valid passport required at check-in (Check-in 14:00 / Check-out 12:00).</p>
+            <p>• Property Reg No: <strong class="text-slate-800">${currentHotel.license}</strong> · Tel: <strong class="text-slate-800">${currentHotel.phone}</strong> · Email: <strong class="text-slate-800">${currentHotel.email}</strong></p>
+          </div>
+          <div class="shrink-0">
+            ${getEmbassyStampHtml(getState())}
+          </div>
+        </div>
+      `;
+    }
+
     function renderHotelList() {
       const cityFilter = document.getElementById('city-filter').value;
       const filtered = cityFilter === 'ALL' ? PROPERTIES : PROPERTIES.filter(p => p.city === cityFilter);
@@ -533,21 +566,21 @@
       };
     }
 
-    // 8 completely distinct reservation format generators
     function renderUniqueReservationFormat(s) {
       const h = currentHotel;
       const logo = getLogoHtml('w-12 h-12');
+      const terms = getEmbassyTermsHtml();
       const fb = "this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'";
 
       switch (h.layoutId) {
-        // 1. Istanbul: Classic consular table format
-        case 'fmt_istanbul_grid':
+        case 'fmt_istanbul_consular':
           return `
             <div class="border border-slate-300 rounded-lg p-5">
               <div class="flex justify-between items-start pb-4 mb-4 border-b-2" style="border-color:${h.accent}">
                 <div class="flex items-center gap-3">
                   ${logo}
                   <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hotel Accommodation Confirmation · Visa Submission</span>
                     <h2 class="text-lg font-extrabold uppercase" style="color:${h.accent}">${h.name}</h2>
                     <p class="text-[11px] text-slate-600">${h.address}</p>
                     <p class="text-[11px] text-slate-400">Tel: ${h.phone} · License: ${h.license} · ${h.stars}</p>
@@ -584,14 +617,14 @@
                   </tbody>
                 </table>
               </div>
-              <div class="flex justify-between items-center rounded-lg px-4 py-3 text-xs" style="background:${h.softBg}">
+              <div class="flex justify-between items-center rounded-lg px-4 py-2.5 text-xs" style="background:${h.softBg}">
                 <span>Rate: <strong>${s.rateFmt}</strong> × <strong>${s.nights}</strong> nights (Taxes & VAT Included)</span>
                 <span class="text-sm font-extrabold" style="color:${h.accent}">Total: ${s.totalFmt} USD</span>
               </div>
+              ${terms}
             </div>
           `;
 
-        // 2. Cappadocia: Serif boutique editorial with photo on the right
         case 'fmt_cappadocia_editorial':
           return `
             <div style="border-top: 5px solid ${h.accent};" class="pt-4">
@@ -601,7 +634,7 @@
                   <div>
                     <span class="text-[10px] font-bold uppercase tracking-widest" style="color:${h.accent}">${h.city} · ${h.tagline}</span>
                     <h2 class="font-serif-display text-2xl font-bold text-stone-900">${h.name}</h2>
-                    <p class="text-[11px] text-stone-500">${h.address} · ${h.phone}</p>
+                    <p class="text-[11px] text-stone-500">${h.address}</p>
                   </div>
                 </div>
                 <div class="text-right">
@@ -610,28 +643,24 @@
                   <p class="text-[11px] text-stone-400">Issued ${s.issued}</p>
                 </div>
               </div>
-              <div class="grid grid-cols-12 gap-4 my-5 items-center rounded-xl p-4" style="background:${h.softBg}">
+              <div class="grid grid-cols-12 gap-4 my-4 items-center rounded-xl p-4" style="background:${h.softBg}">
                 <div class="col-span-7 space-y-1.5 text-xs">
-                  <p class="text-[10px] font-bold uppercase tracking-wider" style="color:${h.accent}">Reservation Summary</p>
+                  <p class="text-[10px] font-bold uppercase tracking-wider" style="color:${h.accent}">Embassy Accommodation Record</p>
                   <p><strong>Guest:</strong> ${s.guest} · <strong>Passport:</strong> <span class="font-mono-code">${s.passport}</span></p>
                   <p><strong>Dates:</strong> ${s.checkIn} to ${s.checkOut} (${s.nightsText} · ${s.guests})</p>
                   <p><strong>Room:</strong> ${s.room}</p>
-                  <p class="text-[11px] text-stone-500">License: ${h.license} · ${h.stars} · ${h.email}</p>
+                  <p><strong>Tariff:</strong> ${s.rateFmt} / night × ${s.nights} nights = <strong style="color:${h.accent}">${s.totalFmt} USD</strong></p>
                 </div>
                 <img src="${s.photo}" onerror="${fb}" class="col-span-5 h-32 w-full object-cover rounded-lg border border-stone-200">
               </div>
-              <div class="flex justify-between items-center border-t border-stone-200 pt-3 text-xs">
-                <span class="text-stone-500">${s.rateFmt} / night × ${s.nights} nights</span>
-                <span class="text-base font-extrabold" style="color:${h.accent}">Total Payable: ${s.totalFmt} USD</span>
-              </div>
+              ${terms}
             </div>
           `;
 
-        // 3. Antalya: Solid accent header banner + photo on the left
-        case 'fmt_antalya_split_hero':
+        case 'fmt_antalya_banner_left':
           return `
             <div>
-              <div class="rounded-xl p-5 text-white mb-5 flex justify-between items-center" style="background:${h.accent}">
+              <div class="rounded-xl p-5 text-white mb-4 flex justify-between items-center" style="background:${h.accent}">
                 <div class="flex items-center gap-3.5">
                   ${logo}
                   <div>
@@ -641,12 +670,12 @@
                   </div>
                 </div>
                 <div class="text-right bg-black/20 rounded-lg px-3.5 py-2">
-                  <span class="text-[10px] uppercase block text-white/75">Booking ID</span>
+                  <span class="text-[10px] uppercase block text-white/75">Booking Ref</span>
                   <span class="font-mono-code font-extrabold text-sm">${s.ref}</span>
                   <span class="block text-[10px] text-white/75 mt-0.5">${s.issued}</span>
                 </div>
               </div>
-              <div class="grid grid-cols-12 gap-4 mb-4">
+              <div class="grid grid-cols-12 gap-4">
                 <img src="${s.photo}" onerror="${fb}" class="col-span-5 h-40 w-full object-cover rounded-xl border border-slate-200">
                 <div class="col-span-7 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
                   <div class="flex justify-between border-b border-slate-100 pb-1.5">
@@ -671,11 +700,10 @@
                   </div>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500 text-right">Tel: ${h.phone} · Ministry Reg: ${h.license} · ${h.stars}</p>
+              ${terms}
             </div>
           `;
 
-        // 4. Trabzon: Dashed twin-column local receipt slip
         case 'fmt_trabzon_twin_slip':
           return `
             <div class="border-2 border-dashed rounded-xl p-5" style="border-color:${h.accent}">
@@ -694,7 +722,7 @@
                   <p class="text-amber-500 text-xs">${h.stars}</p>
                 </div>
               </div>
-              <div class="grid grid-cols-2 gap-4 text-xs mb-4">
+              <div class="grid grid-cols-2 gap-4 text-xs mb-3">
                 <div class="space-y-1.5 p-3 rounded-lg" style="background:${h.softBg}">
                   <p class="text-[10px] font-bold uppercase text-slate-500">Guest Information</p>
                   <p><strong>Name:</strong> ${s.guest}</p>
@@ -714,13 +742,13 @@
                 <img src="${s.photo}" onerror="${fb}" class="w-24 h-14 object-cover rounded border border-slate-200">
                 <div class="text-[11px] text-slate-500">
                   <p><strong>${h.name}</strong> · Phone: ${h.phone} · Reg: ${h.license}</p>
-                  <p>Email: ${h.email} · Local property reservation confirmation.</p>
+                  <p>Email: ${h.email} · Confirmed reservation for visa documentation.</p>
                 </div>
               </div>
+              ${terms}
             </div>
           `;
 
-        // 5. Bursa: Horizontal timeline strip + bottom detail cards
         case 'fmt_bursa_timeline_strip':
           return `
             <div class="border border-slate-200 rounded-xl p-5">
@@ -729,7 +757,7 @@
                   ${logo}
                   <div>
                     <h2 class="text-lg font-extrabold" style="color:${h.accent}">${h.name}</h2>
-                    <p class="text-[11px] text-slate-500">${h.city} · ${h.tagline} · ${h.stars}</p>
+                    <p class="text-[11px] text-slate-500">${h.city} · ${h.address}</p>
                   </div>
                 </div>
                 <div class="text-right text-xs">
@@ -749,13 +777,13 @@
                   <p><strong>Guest:</strong> ${s.guest} · <strong>Passport:</strong> <span class="font-mono-code">${s.passport}</span></p>
                   <p><strong>Room & Guests:</strong> ${s.room} · ${s.guests}</p>
                   <p><strong>Rate Breakdown:</strong> ${s.rateFmt} per night × ${s.nights} nights = <strong>${s.totalFmt} USD</strong></p>
-                  <p class="text-[11px] text-slate-500">${h.address} · Tel: ${h.phone} · Reg: ${h.license}</p>
+                  <p class="text-[11px] text-slate-500">${h.tagline} · ${h.stars}</p>
                 </div>
               </div>
+              ${terms}
             </div>
           `;
 
-        // 6. Konya: Formal memo header + structured tariff box
         case 'fmt_konya_memo_ledger':
           return `
             <div class="border-l-4 pl-5 pr-2 py-2" style="border-color:${h.accent}">
@@ -763,18 +791,18 @@
                 <div class="flex items-center gap-3">
                   ${logo}
                   <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-800">Local Accommodation Memo · ${h.city}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-800">Local Accommodation Confirmation · ${h.city}</span>
                     <h2 class="text-lg font-extrabold text-slate-900">${h.name}</h2>
-                    <p class="text-[11px] text-slate-500">${h.address} · ${h.phone}</p>
+                    <p class="text-[11px] text-slate-500">${h.address}</p>
                   </div>
                 </div>
                 <div class="text-right text-xs">
                   <p class="font-bold text-slate-700">Ref: <span class="font-mono-code">${s.ref}</span></p>
                   <p class="text-slate-400">Date: ${s.issued}</p>
-                  <p class="text-[11px] text-slate-500">Reg: ${h.license}</p>
+                  <p class="text-[11px] text-slate-500">${h.stars}</p>
                 </div>
               </div>
-              <div class="grid grid-cols-12 gap-4 mb-4 items-start text-xs">
+              <div class="grid grid-cols-12 gap-4 items-start text-xs">
                 <div class="col-span-7 space-y-1.5 border border-slate-200 rounded-lg p-3.5 bg-slate-50">
                   <p><strong>Guest Name:</strong> ${s.guest}</p>
                   <p><strong>Passport No:</strong> <span class="font-mono-code">${s.passport}</span></p>
@@ -789,10 +817,10 @@
                   </div>
                 </div>
               </div>
+              ${terms}
             </div>
           `;
 
-        // 7. Izmir: Side-by-side summary card with accent border
         case 'fmt_izmir_side_summary':
           return `
             <div class="rounded-xl border-2 p-5" style="border-color:${h.accent}">
@@ -823,13 +851,12 @@
                 </div>
                 <div class="col-span-5">
                   <img src="${s.photo}" onerror="${fb}" class="w-full h-36 object-cover rounded-lg border border-slate-200">
-                  <p class="text-[10px] text-slate-400 mt-1 text-center">Tel: ${h.phone} · ${h.license}</p>
                 </div>
               </div>
+              ${terms}
             </div>
           `;
 
-        // 8. Ankara: Double-line ledger sheet with bottom total bar
         case 'fmt_ankara_ledger_footer':
         default:
           return `
@@ -840,13 +867,13 @@
                   <div>
                     <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${h.city} · ${h.tagline}</span>
                     <h2 class="text-lg font-extrabold text-slate-900">${h.name}</h2>
-                    <p class="text-[11px] text-slate-500">${h.address} · Tel: ${h.phone}</p>
+                    <p class="text-[11px] text-slate-500">${h.address}</p>
                   </div>
                 </div>
                 <div class="text-right text-xs">
                   <p class="font-mono-code font-bold text-slate-900">${s.ref}</p>
                   <p class="text-slate-400">Issued: ${s.issued}</p>
-                  <p class="text-[11px] text-slate-500">Reg: ${h.license}</p>
+                  <p class="text-[11px] text-slate-500">${h.stars}</p>
                 </div>
               </div>
               <div class="grid grid-cols-12 gap-4 mb-4 items-center">
@@ -873,9 +900,10 @@
                 </div>
               </div>
               <div class="flex justify-between items-center px-4 py-2.5 rounded text-white text-xs" style="background:${h.accent}">
-                <span>Confirmed Reservation · ${h.stars}</span>
+                <span>Confirmed Reservation · Embassy Copy</span>
                 <span class="text-sm font-extrabold">Total Amount: ${s.totalFmt} USD</span>
               </div>
+              ${terms}
             </div>
           `;
       }
