@@ -3,30 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bosphorus Stays - Embassy Accommodation Confirmation Generator</title>
+  <title>Turkiye Multi-City Hotel Reservation Studio — 8 Distinct Formats</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #eef2f6;
       color: #0f172a;
     }
-    .a4-sheet {
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .sheet-wrapper {
       width: 100%;
-      max-width: 794px;
-      min-height: 1050px;
-      background: #ffffff;
+      max-width: 800px;
       margin: 0 auto;
-      padding: 36px 42px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
       border: 1px solid #cbd5e1;
-      position: relative;
     }
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm;
+        margin: 8mm;
       }
       body {
         background: #ffffff !important;
@@ -34,18 +37,16 @@
       body * {
         visibility: hidden;
       }
-      .a4-sheet, .a4-sheet * {
+      #print-area, #print-area * {
         visibility: visible;
       }
-      .a4-sheet {
+      #print-area {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         max-width: 100%;
-        min-height: auto;
         margin: 0;
-        padding: 18px 24px;
         box-shadow: none !important;
         border: none !important;
       }
@@ -57,539 +58,895 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- Top Bar -->
-  <header class="bg-[#0b1f3a] text-white border-b border-slate-800 no-print">
+  <!-- Top App Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 no-print">
     <div class="max-w-[1440px] mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <!-- Custom Brand Logo -->
-        <div class="w-10 h-10 rounded-lg bg-amber-500 text-[#0b1f3a] flex items-center justify-center font-extrabold shadow">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M3 21h18" />
-            <path d="M5 21V7l7-4 7 4v14" />
-            <path d="M9 10h2M13 10h2M9 14h2M13 14h2" />
-          </svg>
+        <div class="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold shadow">
+          TR
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-base font-extrabold tracking-tight">BOSPHORUS STAYS</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded">Embassy Format</span>
+            <h1 class="text-base font-extrabold tracking-tight">Turkiye Reservation Studio</h1>
+            <span class="text-[10px] font-bold uppercase bg-slate-800 text-amber-300 border border-slate-700 px-2 py-0.5 rounded">8 Unique Formats</span>
           </div>
-          <p class="text-[11px] text-slate-300">Turkish Hotel Reservation & Visa Documentation Desk</p>
+          <p class="text-[11px] text-slate-400">Every Hotel Has a Different Layout · Local & City Hotels · USD ($)</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button type="button" onclick="autoFillScenario()" class="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 px-3.5 py-2 rounded-lg text-xs font-semibold transition">
-          Auto-Generate Ref & Dates
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="randomizeRefAndDates()" class="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 px-3 py-2 rounded-lg text-xs font-semibold transition">
+          Auto Ref & Dates
         </button>
-        <button type="button" onclick="addToMultiCity()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow transition">
-          + Add to Trip List
+        <button type="button" onclick="saveBookingToList()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-xs font-semibold shadow transition">
+          + Save to Itinerary
         </button>
-        <button type="button" onclick="window.print()" class="bg-amber-500 hover:bg-amber-400 text-[#0b1f3a] px-4 py-2 rounded-lg text-xs font-extrabold shadow transition">
-          Print / Save A4 PDF
+        <button type="button" onclick="window.print()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg text-xs font-extrabold shadow transition">
+          Print / Save PDF
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Workspace -->
-  <div class="max-w-[1440px] mx-auto p-4 lg:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+  <!-- Main Workspace -->
+  <main class="max-w-[1440px] mx-auto p-4 lg:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-    <!-- Left Controls Panel -->
+    <!-- Left Controls Column -->
     <aside class="xl:col-span-5 space-y-4 no-print">
 
-      <!-- 1. Hotel Selection (6 Turkish Cities) -->
+      <!-- City Filter & Hotel Selector -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Select Turkish Hotel (6 Cities)</h2>
-          <span id="selected-city-pill" class="text-[11px] font-bold text-[#0b1f3a] bg-slate-100 px-2.5 py-0.5 rounded-full">Istanbul</span>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. City & Hotel Selection</h2>
+          <select id="city-filter" onchange="renderHotelList()" class="border border-slate-300 rounded-md px-2.5 py-1 text-xs font-bold text-slate-700 bg-slate-50">
+            <option value="ALL">All Cities (8 Properties)</option>
+            <option value="Istanbul">Istanbul</option>
+            <option value="Cappadocia">Cappadocia</option>
+            <option value="Antalya">Antalya</option>
+            <option value="Trabzon">Trabzon (Local)</option>
+            <option value="Bursa">Bursa</option>
+            <option value="Konya">Konya (Local)</option>
+            <option value="Izmir">Izmir</option>
+            <option value="Ankara">Ankara</option>
+          </select>
         </div>
-        <div id="hotel-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <div id="hotel-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[290px] overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- 2. Applicant & Stay Details -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3.5">
-        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">2. Applicant & Stay Details</h2>
+      <!-- Custom Logo & Photo Settings -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">2. Logo & Property Photo</h2>
+          <span id="layout-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">Format #1: Top-Bar Table</span>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Applicant Full Name</label>
-            <input id="inp-guest" type="text" value="MUHAMMAD ASAD HANIF" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold uppercase focus:outline-none focus:border-[#0b1f3a]">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Logo Source</label>
+            <select id="logo-mode" onchange="updatePreview()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-medium bg-white">
+              <option value="hotel">Property Emblem</option>
+              <option value="custom_url">Custom Logo URL</option>
+              <option value="upload">Uploaded Logo File</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Logo Image</label>
+            <input id="logo-file" type="file" accept="image/*" onchange="handleLogoFile(event)" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-[11px] bg-slate-50">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Custom Logo URL</label>
+            <input id="logo-url" type="text" placeholder="https://.../logo.png" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Custom Hotel Photo URL</label>
+            <input id="photo-url" type="text" placeholder="Override default photo URL" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest, Dates & Rate Inputs -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">3. Guest, Stay & Rate Details</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Guest Full Name</label>
+            <input id="inp-guest" type="text" value="MUHAMMAD ASAD HANIF" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-bold uppercase">
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Passport Number</label>
-            <input id="inp-passport" type="text" value="PK8849201" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono font-semibold uppercase focus:outline-none focus:border-[#0b1f3a]">
+            <input id="inp-passport" type="text" value="PK7741920" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-code font-bold uppercase">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Check-In Date</label>
-            <input id="inp-checkin" type="date" onchange="handleDateChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#0b1f3a]">
+            <input id="inp-checkin" type="date" onchange="handleDates()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold">
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Check-Out Date</label>
-            <input id="inp-checkout" type="date" onchange="handleDateChange()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#0b1f3a]">
+            <input id="inp-checkout" type="date" onchange="handleDates()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Room Type</label>
-            <select id="inp-room" onchange="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white focus:outline-none focus:border-[#0b1f3a]">
-              <option value="Standard Double Room (1–2 Guests)">Standard Double Room (1–2 Guests)</option>
-              <option value="Superior Twin Room (2 Guests)">Superior Twin Room (2 Guests)</option>
-              <option value="Deluxe City View Room (Breakfast Included)">Deluxe City View Room (Breakfast Included)</option>
-              <option value="Junior Suite (1–3 Guests)">Junior Suite (1–3 Guests)</option>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Room Type & Board</label>
+            <select id="inp-room" onchange="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium bg-white">
+              <option value="Standard Double Room · Breakfast Included">Standard Double Room · Breakfast Included</option>
+              <option value="Deluxe Room · Free Cancellation">Deluxe Room · Free Cancellation</option>
+              <option value="Boutique Heritage Room · Bed & Breakfast">Boutique Heritage Room · Bed & Breakfast</option>
+              <option value="Family Suite · Half Board">Family Suite · Half Board</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Guests Count</label>
-            <input id="inp-guests-count" type="text" value="1 Adult" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#0b1f3a]">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Guests / Occupancy</label>
+            <input id="inp-guests" type="text" value="1 Adult" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-slate-100">
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Rate / Night ($ USD)</label>
-            <input id="inp-rate" type="number" min="1" step="1" value="68" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-extrabold text-emerald-700 focus:outline-none focus:border-[#0b1f3a]">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nightly Rate ($ USD)</label>
+            <input id="inp-rate" type="number" min="1" step="1" value="68" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-extrabold text-emerald-700">
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Booking Ref #</label>
-            <input id="inp-ref" type="text" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono font-bold focus:outline-none focus:border-[#0b1f3a]">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Reservation ID</label>
+            <input id="inp-ref" type="text" oninput="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-mono-code font-bold">
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Issue Date</label>
-            <input id="inp-issued" type="date" onchange="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#0b1f3a]">
+            <input id="inp-issued" type="date" onchange="updatePreview()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium">
           </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Custom Hotel Photo URL (Optional)</label>
-          <input id="inp-photo" type="text" placeholder="Leave blank for default hotel photo or paste image URL" oninput="syncDocument()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0b1f3a]">
         </div>
       </div>
 
-      <!-- 3. Saved Trip List (Multi-City) -->
+      <!-- Saved Multi-City Itinerary -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">3. Saved Trip Bookings (<span id="trip-count">0</span>)</h2>
-          <span class="text-[11px] text-slate-400">Click Load to preview</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">4. Saved Multi-City Bookings (<span id="saved-count">0</span>)</h2>
+          <span class="text-[11px] text-slate-400">Click Load to switch</span>
         </div>
-        <div id="trip-list" class="space-y-2">
-          <p class="text-xs text-slate-400 italic">No bookings saved yet. Use "+ Add to Trip List" for multi-city stays.</p>
+        <div id="saved-list" class="space-y-2">
+          <p class="text-xs text-slate-400 italic">No bookings saved yet.</p>
         </div>
       </div>
 
     </aside>
 
-    <!-- Right A4 Document Preview -->
+    <!-- Right Dynamic Reservation Sheet -->
     <section class="xl:col-span-7 overflow-x-auto">
-      <div class="a4-sheet">
-
-        <!-- Official Letterhead -->
-        <div class="flex items-start justify-between border-b-2 border-[#0b1f3a] pb-4 mb-5 gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-lg bg-[#0b1f3a] text-amber-400 flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 21h18" />
-                <path d="M5 21V7l7-4 7 4v14" />
-                <path d="M9 10h2M13 10h2M9 14h2M13 14h2" />
-              </svg>
-            </div>
-            <div>
-              <h1 class="text-xl font-extrabold tracking-tight text-[#0b1f3a]">BOSPHORUS STAYS & RESERVATIONS</h1>
-              <p class="text-[11px] font-medium text-slate-600">Licensed Accommodation Desk · Hocapasa Mah. Ankara Cad. No: 48, Fatih, 34110 Istanbul, Turkiye</p>
-              <p class="text-[11px] text-slate-500">Tel: +90 212 519 84 20 · Email: bookings@bosphorusstays.com · Web: www.bosphorusstays.com</p>
-            </div>
-          </div>
-
-          <div class="text-right shrink-0">
-            <div class="inline-block bg-emerald-50 border border-emerald-300 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded">
-              Reservation Confirmed
-            </div>
-            <p class="text-xs font-bold text-slate-800 mt-2">Ref: <span id="doc-ref" class="font-mono text-[#0b1f3a]">TRK-509281</span></p>
-            <p class="text-[11px] text-slate-500">Issue Date: <span id="doc-issued">27 Nov 2026</span></p>
-          </div>
-        </div>
-
-        <!-- Document Title -->
-        <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 mb-5 flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">Consular & Embassy Submission Copy</span>
-            <h2 class="text-sm font-extrabold uppercase tracking-wide text-[#0b1f3a]">Hotel Accommodation Confirmation Voucher</h2>
-          </div>
-          <div class="text-right text-[11px] text-slate-600">
-            <span class="block font-semibold text-slate-800">Status: Active / Guaranteed</span>
-            <span>Currency: USD ($)</span>
-          </div>
-        </div>
-
-        <!-- Property Block with Photo -->
-        <div class="grid grid-cols-12 gap-4 border border-slate-200 rounded-lg p-3.5 mb-5 bg-white">
-          <div class="col-span-4">
-            <img id="doc-img" src="" alt="Hotel Property" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80'" class="w-full h-32 object-cover rounded-md border border-slate-200">
-          </div>
-          <div class="col-span-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span id="doc-city-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-[#0b1f3a] text-white px-2 py-0.5 rounded">ISTANBUL, TURKIYE</span>
-                <span id="doc-stars" class="text-xs font-bold text-amber-500">★★★★★</span>
-              </div>
-              <h3 id="doc-hotel-name" class="text-base font-extrabold text-slate-900 mt-1.5">Sura Hagia Sophia Hotel</h3>
-              <p id="doc-address" class="text-xs text-slate-600 mt-0.5 leading-snug"></p>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-2 mt-2 border-t border-slate-100 text-[11px] text-slate-600">
-              <div><span class="text-slate-400">Property Phone:</span> <strong id="doc-phone" class="text-slate-800"></strong></div>
-              <div><span class="text-slate-400">Tourism Reg. No:</span> <strong id="doc-reg" class="text-slate-800"></strong></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Applicant & Stay Table -->
-        <div class="mb-5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1f3a] mb-2">Guest & Stay Summary</h3>
-          <table class="w-full border-collapse text-xs border border-slate-200">
-            <tbody>
-              <tr class="border-b border-slate-200">
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 w-1/4 border-r border-slate-200">Guest Full Name</td>
-                <td id="doc-guest" class="font-bold text-slate-900 px-3 py-2 w-1/4 border-r border-slate-200 uppercase">MUHAMMAD ASAD HANIF</td>
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 w-1/4 border-r border-slate-200">Passport Number</td>
-                <td id="doc-passport" class="font-mono font-bold text-slate-900 px-3 py-2 w-1/4 uppercase">PK8849201</td>
-              </tr>
-              <tr class="border-b border-slate-200">
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 border-r border-slate-200">Check-In Date</td>
-                <td id="doc-checkin" class="font-bold text-slate-900 px-3 py-2 border-r border-slate-200">-</td>
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 border-r border-slate-200">Check-Out Date</td>
-                <td id="doc-checkout" class="font-bold text-slate-900 px-3 py-2">-</td>
-              </tr>
-              <tr class="border-b border-slate-200">
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 border-r border-slate-200">Length of Stay</td>
-                <td id="doc-nights" class="font-bold text-[#0b1f3a] px-3 py-2 border-r border-slate-200">0 Nights</td>
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 border-r border-slate-200">Occupants</td>
-                <td id="doc-guests-count" class="font-semibold text-slate-900 px-3 py-2">1 Adult</td>
-              </tr>
-              <tr>
-                <td class="bg-slate-50 font-semibold text-slate-600 px-3 py-2 border-r border-slate-200">Room Category</td>
-                <td id="doc-room" colspan="3" class="font-semibold text-slate-900 px-3 py-2">Standard Double Room (1–2 Guests)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Tariff & Total Box -->
-        <div class="mb-5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0b1f3a] mb-2">Accommodation Tariff Breakdown (USD)</h3>
-          <table class="w-full border-collapse text-xs border border-slate-200">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <th class="text-left px-3 py-2 font-bold border-r border-slate-200">Description</th>
-                <th class="text-right px-3 py-2 font-bold border-r border-slate-200">Nightly Rate</th>
-                <th class="text-right px-3 py-2 font-bold border-r border-slate-200">Nights</th>
-                <th class="text-right px-3 py-2 font-bold">Amount (USD)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-b border-slate-200">
-                <td class="px-3 py-2 text-slate-700 border-r border-slate-200">Room Accommodation (Incl. Local Taxes & VAT)</td>
-                <td id="doc-rate-cell" class="text-right px-3 py-2 font-semibold text-slate-800 border-r border-slate-200">$68.00</td>
-                <td id="doc-nights-cell" class="text-right px-3 py-2 font-semibold text-slate-800 border-r border-slate-200">4</td>
-                <td id="doc-subtotal-cell" class="text-right px-3 py-2 font-bold text-slate-900">$272.00</td>
-              </tr>
-              <tr class="bg-[#0b1f3a] text-white">
-                <td colspan="3" class="px-3 py-2.5 font-bold uppercase tracking-wide text-[11px]">Total Confirmed Stay Amount</td>
-                <td id="doc-total-cell" class="text-right px-3 py-2.5 font-extrabold text-sm text-amber-400">$272.00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Remarks & Verification Block -->
-        <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50 text-[11px] text-slate-600 space-y-1.5 mb-6">
-          <p class="font-bold text-slate-800 uppercase text-[10px] tracking-wider">Reservation Remarks & Terms</p>
-          <p>• Check-in time is from 14:00 local time; check-out time is until 12:00 noon.</p>
-          <p>• Valid original passport matching the name on this voucher is required at hotel check-in.</p>
-          <p>• Any date modification or cancellation request is handled directly through the issuing desk prior to check-in.</p>
-        </div>
-
-        <!-- Stamp / Signature Footer -->
-        <div class="pt-4 border-t border-slate-200 flex items-end justify-between text-[11px]">
-          <div class="text-slate-500">
-            <p class="font-bold text-slate-700">Bosphorus Stays · Istanbul Desk</p>
-            <p>Reference Code: <span id="doc-ref-footer" class="font-mono text-slate-700">TRK-509281</span></p>
-          </div>
-
-          <div class="border-2 border-dashed border-[#0b1f3a]/50 rounded-lg px-5 py-2 text-center bg-blue-50/40">
-            <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#0b1f3a]">Authorized Desk Stamp</p>
-            <p class="text-xs font-extrabold text-[#0b1f3a] mt-0.5">BOSPHORUS STAYS</p>
-            <p class="text-[10px] text-slate-500">ISTANBUL · TURKIYE</p>
-          </div>
-        </div>
-
+      <div id="print-area" class="sheet-wrapper">
+        <div id="dynamic-sheet" class="p-6 sm:p-8"></div>
       </div>
     </section>
-  </div>
+
+  </main>
 
   <script>
-    const TURKEY_HOTELS = [
+    // 8 distinct layouts — one unique format per hotel
+    const PROPERTIES = [
       {
-        id: 'ist',
+        id: 'ist-sura',
+        layoutId: 'fmt_istanbul_grid',
+        layoutLabel: 'Format #1: Top-Bar Table',
         city: 'Istanbul',
+        isLocal: false,
         name: 'Sura Hagia Sophia Hotel',
+        tagline: 'Sultanahmet Historic Quarter',
         stars: '★★★★★',
         rate: 68,
+        accent: '#0f294a',
+        softBg: '#f1f5f9',
         phone: '+90 212 522 32 00',
-        reg: 'TR-34-12904',
-        address: 'Alemdar Mah. Ticarethane Sok. No: 10, Sultanahmet, Fatih, 34122 Istanbul, Turkiye',
+        email: 'reservations@surahotels.com',
+        license: 'TR-34-12904',
+        address: 'Alemdar Mah. Ticarethane Sok. No: 10, Sultanahmet, Fatih, 34122 Istanbul',
         img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'
       },
       {
-        id: 'cap',
+        id: 'cap-sultan',
+        layoutId: 'fmt_cappadocia_editorial',
+        layoutLabel: 'Format #2: Editorial Right-Photo',
         city: 'Cappadocia',
-        name: 'Sultan Cave Suites',
+        isLocal: true,
+        name: 'Sultan Cave Suites Goreme',
+        tagline: 'Local Anatolian Cave Stay',
         stars: '★★★★☆',
-        rate: 76,
+        rate: 74,
+        accent: '#7c2d12',
+        softBg: '#fff7ed',
         phone: '+90 384 271 30 20',
-        reg: 'TR-50-08421',
-        address: 'Aydinli Mah. Aydinli Sok. No: 40, Goreme, 50180 Nevsehir, Turkiye',
+        email: 'stay@sultancavesuites.com',
+        license: 'TR-50-08421',
+        address: 'Aydinli Mah. Aydinli Sok. No: 40, Goreme, 50180 Nevsehir',
         img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80'
       },
       {
-        id: 'ant',
+        id: 'ant-akra',
+        layoutId: 'fmt_antalya_split_hero',
+        layoutLabel: 'Format #3: Dark Banner + Photo Left',
         city: 'Antalya',
-        name: 'Akra Hotel Antalya',
+        isLocal: false,
+        name: 'Akra Hotel Lara Coast',
+        tagline: 'Mediterranean Seafront Resort',
         stars: '★★★★★',
         rate: 72,
+        accent: '#0f766e',
+        softBg: '#f0fdfa',
         phone: '+90 242 310 99 99',
-        reg: 'TR-07-19402',
-        address: 'Sirinyali Mah. Lara Cad. No: 24, Muratpasa, 07160 Antalya, Turkiye',
+        email: 'booking@akrahotels.com',
+        license: 'TR-07-19402',
+        address: 'Sirinyali Mah. Lara Cad. No: 24, Muratpasa, 07160 Antalya',
         img: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80'
       },
       {
-        id: 'ank',
-        city: 'Ankara',
-        name: 'Latanya Hotel Ankara',
+        id: 'trab-konak',
+        layoutId: 'fmt_trabzon_twin_slip',
+        layoutLabel: 'Format #4: Dashed Twin-Column Slip',
+        city: 'Trabzon',
+        isLocal: true,
+        name: 'Karadeniz Local Konak & Stay',
+        tagline: 'Black Sea Highland Local House',
+        stars: '★★★★☆',
+        rate: 48,
+        accent: '#14532d',
+        softBg: '#f0fdf4',
+        phone: '+90 462 326 80 00',
+        email: 'frontdesk@karadenizkonak.tr',
+        license: 'TR-61-04912',
+        address: 'Kemerkaya Mah. Kahramanmaras Cad. No: 18, Ortahisar, 61100 Trabzon',
+        img: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'bursa-almira',
+        layoutId: 'fmt_bursa_timeline_strip',
+        layoutLabel: 'Format #5: Horizontal Stay Strip',
+        city: 'Bursa',
+        isLocal: true,
+        name: 'Almira Thermal & City Hotel',
+        tagline: 'Ottoman Capital Thermal Stay',
         stars: '★★★★★',
-        rate: 58,
-        phone: '+90 312 417 50 50',
-        reg: 'TR-06-05193',
-        address: 'Buklum Sok. No: 1, Kavaklidere, Cankaya, 06680 Ankara, Turkiye',
+        rate: 59,
+        accent: '#312e81',
+        softBg: '#eef2ff',
+        phone: '+90 224 250 20 20',
+        email: 'res@almirahotel.com',
+        license: 'TR-16-07384',
+        address: 'Ulubatli Hasan Bulvari No: 5, Osmangazi, 16200 Bursa',
+        img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'konya-seljuk',
+        layoutId: 'fmt_konya_memo_ledger',
+        layoutLabel: 'Format #6: Formal Memo + Invoice Box',
+        city: 'Konya',
+        isLocal: true,
+        name: 'Seljuk Local Guest House',
+        tagline: 'Central Anatolia Local Hospitality',
+        stars: '★★★★☆',
+        rate: 46,
+        accent: '#713f12',
+        softBg: '#fefce8',
+        phone: '+90 332 221 44 00',
+        email: 'reservations@seljukpalace.tr',
+        license: 'TR-42-06118',
+        address: 'Aziziye Mah. Nalcacili Cad. No: 32, Selcuklu, 42060 Konya',
         img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80'
       },
       {
-        id: 'izmir',
+        id: 'izmir-efes',
+        layoutId: 'fmt_izmir_side_summary',
+        layoutLabel: 'Format #7: Side-by-Side Summary Card',
         city: 'Izmir',
+        isLocal: false,
         name: 'Swissotel Buyuk Efes Izmir',
+        tagline: 'Aegean Kordon & Alsancak',
         stars: '★★★★★',
         rate: 70,
+        accent: '#881337',
+        softBg: '#fff1f2',
         phone: '+90 232 414 00 00',
-        reg: 'TR-35-11029',
-        address: 'Gaziosmanpasa Bulvari No: 1, Alsancak, Konak, 35210 Izmir, Turkiye',
+        email: 'izmir.res@swissotel.com',
+        license: 'TR-35-11029',
+        address: 'Gaziosmanpasa Bulvari No: 1, Alsancak, Konak, 35210 Izmir',
         img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80'
       },
       {
-        id: 'bursa',
-        city: 'Bursa',
-        name: 'Almira Hotel Thermal Spa',
+        id: 'ank-latanya',
+        layoutId: 'fmt_ankara_ledger_footer',
+        layoutLabel: 'Format #8: Double-Line Ledger Sheet',
+        city: 'Ankara',
+        isLocal: false,
+        name: 'Latanya Hotel Kavaklidere',
+        tagline: 'Central Ankara District',
         stars: '★★★★★',
-        rate: 62,
-        phone: '+90 224 250 20 20',
-        reg: 'TR-16-07384',
-        address: 'Ulubatli Hasan Bulvari No: 5, Osmangazi, 16200 Bursa, Turkiye',
-        img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80'
+        rate: 56,
+        accent: '#1e293b',
+        softBg: '#f8fafc',
+        phone: '+90 312 417 50 50',
+        email: 'ankara@latanyahotel.com',
+        license: 'TR-06-05193',
+        address: 'Buklum Sok. No: 1, Kavaklidere, Cankaya, 06680 Ankara',
+        img: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=700&q=80'
       }
     ];
 
-    let activeHotel = TURKEY_HOTELS[0];
-    let savedTrips = [];
+    let currentHotel = PROPERTIES[0];
+    let uploadedLogoDataUrl = '';
+    let savedBookings = [];
 
-    function toInputDate(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
-    function formatDisplayDate(isoStr) {
-      if (!isoStr) return '-';
-      const parts = isoStr.split('-');
-      if (parts.length !== 3) return isoStr;
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    function fmtDate(iso) {
+      if (!iso) return '-';
+      const p = iso.split('-');
+      if (p.length !== 3) return iso;
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
-    function generateRefCode() {
-      const num = Math.floor(100000 + Math.random() * 900000);
-      return `TRK-${num}`;
+    function makeRef() {
+      return `BK-${Math.floor(1000000 + Math.random() * 9000000)}`;
     }
 
-    function autoFillScenario() {
-      const now = new Date();
-      const checkIn = new Date(now);
-      checkIn.setDate(now.getDate() + 21);
-      const checkOut = new Date(checkIn);
-      checkOut.setDate(checkIn.getDate() + 4);
+    function randomizeRefAndDates() {
+      const today = new Date();
+      const dIn = new Date(today);
+      dIn.setDate(today.getDate() + 18);
+      const dOut = new Date(dIn);
+      dOut.setDate(dIn.getDate() + 3);
 
-      document.getElementById('inp-issued').value = toInputDate(now);
-      document.getElementById('inp-checkin').value = toInputDate(checkIn);
-      document.getElementById('inp-checkout').value = toInputDate(checkOut);
-      document.getElementById('inp-ref').value = generateRefCode();
-      syncDocument();
+      document.getElementById('inp-issued').value = toIsoDate(today);
+      document.getElementById('inp-checkin').value = toIsoDate(dIn);
+      document.getElementById('inp-checkout').value = toIsoDate(dOut);
+      document.getElementById('inp-ref').value = makeRef();
+      updatePreview();
     }
 
-    function handleDateChange() {
-      const inVal = document.getElementById('inp-checkin').value;
-      const outVal = document.getElementById('inp-checkout').value;
-      if (inVal && outVal) {
-        const d1 = new Date(inVal);
-        const d2 = new Date(outVal);
+    function handleDates() {
+      const inStr = document.getElementById('inp-checkin').value;
+      const outStr = document.getElementById('inp-checkout').value;
+      if (inStr && outStr) {
+        const d1 = new Date(inStr);
+        const d2 = new Date(outStr);
         if (d2 <= d1) {
-          const nextDay = new Date(d1);
-          nextDay.setDate(d1.getDate() + 1);
-          document.getElementById('inp-checkout').value = toInputDate(nextDay);
+          const next = new Date(d1);
+          next.setDate(d1.getDate() + 1);
+          document.getElementById('inp-checkout').value = toIsoDate(next);
         }
       }
-      syncDocument();
+      updatePreview();
     }
 
-    function renderHotels() {
-      const grid = document.getElementById('hotel-grid');
-      grid.innerHTML = TURKEY_HOTELS.map(h => {
-        const isSelected = h.id === activeHotel.id;
+    function handleLogoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedLogoDataUrl = evt.target.result;
+        document.getElementById('logo-mode').value = 'upload';
+        updatePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getLogoHtml(sizeClass = 'w-12 h-12') {
+      const mode = document.getElementById('logo-mode').value;
+      const url = document.getElementById('logo-url').value.trim();
+
+      if (mode === 'upload' && uploadedLogoDataUrl) {
+        return `<img src="${uploadedLogoDataUrl}" alt="Logo" class="${sizeClass} rounded-lg object-contain border border-slate-200 bg-white p-1 shrink-0">`;
+      }
+      if (mode === 'custom_url' && url) {
+        return `<img src="${url}" alt="Logo" onerror="this.style.display='none'" class="${sizeClass} rounded-lg object-contain border border-slate-200 bg-white p-1 shrink-0">`;
+      }
+
+      const initials = currentHotel.city.slice(0, 2).toUpperCase();
+      return `<div class="${sizeClass} rounded-lg flex items-center justify-center font-extrabold text-white text-sm shrink-0 shadow-sm" style="background-color:${currentHotel.accent}">${initials}</div>`;
+    }
+
+    function renderHotelList() {
+      const cityFilter = document.getElementById('city-filter').value;
+      const filtered = cityFilter === 'ALL' ? PROPERTIES : PROPERTIES.filter(p => p.city === cityFilter);
+      const box = document.getElementById('hotel-list');
+
+      box.innerHTML = filtered.map(h => {
+        const active = h.id === currentHotel.id;
         return `
-          <button type="button" onclick="selectHotel('${h.id}')" class="text-left rounded-lg border p-2 flex items-center gap-2.5 transition ${isSelected ? 'border-[#0b1f3a] bg-slate-100 ring-1 ring-[#0b1f3a]' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+          <button type="button" onclick="pickHotel('${h.id}')" class="text-left rounded-lg border p-2 flex items-center gap-2.5 transition ${active ? 'border-slate-900 bg-slate-100 ring-1 ring-slate-900' : 'border-slate-200 hover:border-slate-300 bg-white'}">
             <img src="${h.img}" alt="${h.city}" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=300&q=80'" class="w-11 h-11 rounded object-cover shrink-0 border border-slate-200">
             <div class="min-w-0 flex-1">
-              <span class="block text-[10px] font-extrabold uppercase text-[#0b1f3a]">${h.city}</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-extrabold uppercase" style="color:${h.accent}">${h.city}</span>
+                ${h.isLocal ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1 rounded">LOCAL</span>' : ''}
+              </div>
               <span class="block text-xs font-bold text-slate-800 truncate">${h.name}</span>
-              <span class="block text-[11px] font-bold text-emerald-700">$${h.rate} / night</span>
+              <span class="block text-[11px] font-bold text-emerald-700">$${h.rate}/nt · ${h.layoutLabel}</span>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    function selectHotel(id) {
-      const found = TURKEY_HOTELS.find(h => h.id === id);
+    function pickHotel(id) {
+      const found = PROPERTIES.find(p => p.id === id);
       if (!found) return;
-      activeHotel = found;
+      currentHotel = found;
       document.getElementById('inp-rate').value = found.rate;
-      document.getElementById('inp-ref').value = generateRefCode();
-      document.getElementById('selected-city-pill').textContent = found.city;
-      renderHotels();
-      syncDocument();
+      document.getElementById('inp-ref').value = makeRef();
+      document.getElementById('layout-badge').textContent = found.layoutLabel;
+      renderHotelList();
+      updatePreview();
     }
 
-    function syncDocument() {
-      const guest = (document.getElementById('inp-guest').value || 'GUEST NAME').trim();
-      const passport = (document.getElementById('inp-passport').value || '-').trim();
-      const checkInVal = document.getElementById('inp-checkin').value;
-      const checkOutVal = document.getElementById('inp-checkout').value;
-      const issuedVal = document.getElementById('inp-issued').value;
+    function getState() {
+      const guest = (document.getElementById('inp-guest').value || 'GUEST NAME').trim().toUpperCase();
+      const passport = (document.getElementById('inp-passport').value || '-').trim().toUpperCase();
+      const checkInIso = document.getElementById('inp-checkin').value;
+      const checkOutIso = document.getElementById('inp-checkout').value;
+      const issuedIso = document.getElementById('inp-issued').value;
       const room = document.getElementById('inp-room').value;
-      const guestsCount = (document.getElementById('inp-guests-count').value || '1 Adult').trim();
+      const guests = (document.getElementById('inp-guests').value || '1 Adult').trim();
       const rate = Math.max(0, parseFloat(document.getElementById('inp-rate').value) || 0);
-      const ref = (document.getElementById('inp-ref').value || 'TRK-000000').trim();
-      const customPhoto = document.getElementById('inp-photo').value.trim();
+      const ref = (document.getElementById('inp-ref').value || 'BK-0000000').trim();
+      const customPhoto = document.getElementById('photo-url').value.trim();
 
       let nights = 1;
-      if (checkInVal && checkOutVal) {
-        const d1 = new Date(checkInVal);
-        const d2 = new Date(checkOutVal);
-        const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      if (checkInIso && checkOutIso) {
+        const diff = Math.round((new Date(checkOutIso) - new Date(checkInIso)) / (1000 * 60 * 60 * 24));
         nights = diff > 0 ? diff : 1;
       }
 
-      const subtotal = rate * nights;
+      const total = rate * nights;
+      const photo = customPhoto || currentHotel.img;
 
-      document.getElementById('doc-ref').textContent = ref;
-      document.getElementById('doc-ref-footer').textContent = ref;
-      document.getElementById('doc-issued').textContent = formatDisplayDate(issuedVal);
-
-      document.getElementById('doc-img').src = customPhoto || activeHotel.img;
-      document.getElementById('doc-city-badge').textContent = `${activeHotel.city.toUpperCase()}, TURKIYE`;
-      document.getElementById('doc-stars').textContent = activeHotel.stars;
-      document.getElementById('doc-hotel-name').textContent = activeHotel.name;
-      document.getElementById('doc-address').textContent = activeHotel.address;
-      document.getElementById('doc-phone').textContent = activeHotel.phone;
-      document.getElementById('doc-reg').textContent = activeHotel.reg;
-
-      document.getElementById('doc-guest').textContent = guest;
-      document.getElementById('doc-passport').textContent = passport;
-      document.getElementById('doc-checkin').textContent = formatDisplayDate(checkInVal);
-      document.getElementById('doc-checkout').textContent = formatDisplayDate(checkOutVal);
-      document.getElementById('doc-nights').textContent = `${nights} ${nights === 1 ? 'Night' : 'Nights'}`;
-      document.getElementById('doc-guests-count').textContent = guestsCount;
-      document.getElementById('doc-room').textContent = room;
-
-      document.getElementById('doc-rate-cell').textContent = `$${rate.toFixed(2)}`;
-      document.getElementById('doc-nights-cell').textContent = `${nights}`;
-      document.getElementById('doc-subtotal-cell').textContent = `$${subtotal.toFixed(2)}`;
-      document.getElementById('doc-total-cell').textContent = `$${subtotal.toFixed(2)}`;
+      return {
+        guest,
+        passport,
+        checkInIso,
+        checkOutIso,
+        issuedIso,
+        checkIn: fmtDate(checkInIso),
+        checkOut: fmtDate(checkOutIso),
+        issued: fmtDate(issuedIso),
+        nights,
+        nightsText: `${nights} ${nights === 1 ? 'Night' : 'Nights'}`,
+        room,
+        guests,
+        rate,
+        rateFmt: `$${rate.toFixed(2)}`,
+        total,
+        totalFmt: `$${total.toFixed(2)}`,
+        ref,
+        photo
+      };
     }
 
-    function addToMultiCity() {
-      const entry = {
-        hotelId: activeHotel.id,
-        city: activeHotel.city,
-        hotelName: activeHotel.name,
+    // 8 completely distinct reservation format generators
+    function renderUniqueReservationFormat(s) {
+      const h = currentHotel;
+      const logo = getLogoHtml('w-12 h-12');
+      const fb = "this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'";
+
+      switch (h.layoutId) {
+        // 1. Istanbul: Classic consular table format
+        case 'fmt_istanbul_grid':
+          return `
+            <div class="border border-slate-300 rounded-lg p-5">
+              <div class="flex justify-between items-start pb-4 mb-4 border-b-2" style="border-color:${h.accent}">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <h2 class="text-lg font-extrabold uppercase" style="color:${h.accent}">${h.name}</h2>
+                    <p class="text-[11px] text-slate-600">${h.address}</p>
+                    <p class="text-[11px] text-slate-400">Tel: ${h.phone} · License: ${h.license} · ${h.stars}</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded text-white" style="background:${h.accent}">Confirmed</span>
+                  <p class="text-xs font-mono-code font-bold text-slate-800 mt-1.5">Ref: ${s.ref}</p>
+                  <p class="text-[11px] text-slate-400">Issued: ${s.issued}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 mb-4 items-center">
+                <img src="${s.photo}" onerror="${fb}" class="col-span-4 h-28 w-full object-cover rounded border border-slate-200">
+                <table class="col-span-8 w-full border-collapse text-xs border border-slate-200">
+                  <tbody>
+                    <tr class="border-b border-slate-200">
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Guest</td>
+                      <td class="font-bold px-2.5 py-1.5">${s.guest}</td>
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Passport</td>
+                      <td class="font-mono-code font-bold px-2.5 py-1.5">${s.passport}</td>
+                    </tr>
+                    <tr class="border-b border-slate-200">
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Check-In</td>
+                      <td class="font-bold px-2.5 py-1.5">${s.checkIn}</td>
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Check-Out</td>
+                      <td class="font-bold px-2.5 py-1.5">${s.checkOut}</td>
+                    </tr>
+                    <tr>
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Duration</td>
+                      <td class="font-semibold px-2.5 py-1.5">${s.nightsText} (${s.guests})</td>
+                      <td class="bg-slate-50 font-semibold px-2.5 py-1.5 text-slate-600">Room</td>
+                      <td class="font-semibold px-2.5 py-1.5">${s.room}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex justify-between items-center rounded-lg px-4 py-3 text-xs" style="background:${h.softBg}">
+                <span>Rate: <strong>${s.rateFmt}</strong> × <strong>${s.nights}</strong> nights (Taxes & VAT Included)</span>
+                <span class="text-sm font-extrabold" style="color:${h.accent}">Total: ${s.totalFmt} USD</span>
+              </div>
+            </div>
+          `;
+
+        // 2. Cappadocia: Serif boutique editorial with photo on the right
+        case 'fmt_cappadocia_editorial':
+          return `
+            <div style="border-top: 5px solid ${h.accent};" class="pt-4">
+              <div class="flex items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color:${h.accent}">${h.city} · ${h.tagline}</span>
+                    <h2 class="font-serif-display text-2xl font-bold text-stone-900">${h.name}</h2>
+                    <p class="text-[11px] text-stone-500">${h.address} · ${h.phone}</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full" style="background:${h.softBg}; color:${h.accent}">Confirmed Stay</span>
+                  <p class="text-xs font-mono-code font-bold text-stone-800 mt-1.5">${s.ref}</p>
+                  <p class="text-[11px] text-stone-400">Issued ${s.issued}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 my-5 items-center rounded-xl p-4" style="background:${h.softBg}">
+                <div class="col-span-7 space-y-1.5 text-xs">
+                  <p class="text-[10px] font-bold uppercase tracking-wider" style="color:${h.accent}">Reservation Summary</p>
+                  <p><strong>Guest:</strong> ${s.guest} · <strong>Passport:</strong> <span class="font-mono-code">${s.passport}</span></p>
+                  <p><strong>Dates:</strong> ${s.checkIn} to ${s.checkOut} (${s.nightsText} · ${s.guests})</p>
+                  <p><strong>Room:</strong> ${s.room}</p>
+                  <p class="text-[11px] text-stone-500">License: ${h.license} · ${h.stars} · ${h.email}</p>
+                </div>
+                <img src="${s.photo}" onerror="${fb}" class="col-span-5 h-32 w-full object-cover rounded-lg border border-stone-200">
+              </div>
+              <div class="flex justify-between items-center border-t border-stone-200 pt-3 text-xs">
+                <span class="text-stone-500">${s.rateFmt} / night × ${s.nights} nights</span>
+                <span class="text-base font-extrabold" style="color:${h.accent}">Total Payable: ${s.totalFmt} USD</span>
+              </div>
+            </div>
+          `;
+
+        // 3. Antalya: Solid accent header banner + photo on the left
+        case 'fmt_antalya_split_hero':
+          return `
+            <div>
+              <div class="rounded-xl p-5 text-white mb-5 flex justify-between items-center" style="background:${h.accent}">
+                <div class="flex items-center gap-3.5">
+                  ${logo}
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-white/80 font-bold">${h.city} · ${h.tagline}</span>
+                    <h2 class="text-xl font-extrabold">${h.name}</h2>
+                    <p class="text-[11px] text-white/85">${h.address}</p>
+                  </div>
+                </div>
+                <div class="text-right bg-black/20 rounded-lg px-3.5 py-2">
+                  <span class="text-[10px] uppercase block text-white/75">Booking ID</span>
+                  <span class="font-mono-code font-extrabold text-sm">${s.ref}</span>
+                  <span class="block text-[10px] text-white/75 mt-0.5">${s.issued}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 mb-4">
+                <img src="${s.photo}" onerror="${fb}" class="col-span-5 h-40 w-full object-cover rounded-xl border border-slate-200">
+                <div class="col-span-7 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
+                  <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                    <span class="text-slate-400">Guest</span>
+                    <strong class="text-slate-900">${s.guest}</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                    <span class="text-slate-400">Passport</span>
+                    <strong class="font-mono-code text-slate-900">${s.passport}</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                    <span class="text-slate-400">Stay</span>
+                    <strong class="text-slate-900">${s.checkIn} → ${s.checkOut} (${s.nightsText})</strong>
+                  </div>
+                  <div class="flex justify-between border-b border-slate-100 pb-1.5">
+                    <span class="text-slate-400">Room / Guests</span>
+                    <strong class="text-slate-900 text-right">${s.room} · ${s.guests}</strong>
+                  </div>
+                  <div class="flex justify-between pt-1">
+                    <span class="font-bold text-slate-700">Total (${s.rateFmt}/nt)</span>
+                    <strong class="text-base font-extrabold" style="color:${h.accent}">${s.totalFmt} USD</strong>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 text-right">Tel: ${h.phone} · Ministry Reg: ${h.license} · ${h.stars}</p>
+            </div>
+          `;
+
+        // 4. Trabzon: Dashed twin-column local receipt slip
+        case 'fmt_trabzon_twin_slip':
+          return `
+            <div class="border-2 border-dashed rounded-xl p-5" style="border-color:${h.accent}">
+              <div class="flex justify-between items-start pb-3 mb-4 border-b border-slate-200">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900">Local Konak · ${h.city}</span>
+                    <h2 class="text-lg font-extrabold text-slate-900 mt-1">${h.name}</h2>
+                    <p class="text-[11px] text-slate-500">${h.address}</p>
+                  </div>
+                </div>
+                <div class="text-right text-xs">
+                  <p class="font-mono-code font-extrabold text-slate-900">${s.ref}</p>
+                  <p class="text-slate-400 text-[11px]">${s.issued}</p>
+                  <p class="text-amber-500 text-xs">${h.stars}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-xs mb-4">
+                <div class="space-y-1.5 p-3 rounded-lg" style="background:${h.softBg}">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Guest Information</p>
+                  <p><strong>Name:</strong> ${s.guest}</p>
+                  <p><strong>Passport:</strong> <span class="font-mono-code">${s.passport}</span></p>
+                  <p><strong>Occupants:</strong> ${s.guests}</p>
+                  <p><strong>Room:</strong> ${s.room}</p>
+                </div>
+                <div class="space-y-1.5 p-3 rounded-lg" style="background:${h.softBg}">
+                  <p class="text-[10px] font-bold uppercase text-slate-500">Check-In & Tariff</p>
+                  <p><strong>Check-In:</strong> ${s.checkIn}</p>
+                  <p><strong>Check-Out:</strong> ${s.checkOut} (${s.nightsText})</p>
+                  <p><strong>Nightly Rate:</strong> ${s.rateFmt} × ${s.nights} nights</p>
+                  <p class="text-sm font-extrabold pt-1" style="color:${h.accent}">Total: ${s.totalFmt} USD</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 pt-2 border-t border-slate-200">
+                <img src="${s.photo}" onerror="${fb}" class="w-24 h-14 object-cover rounded border border-slate-200">
+                <div class="text-[11px] text-slate-500">
+                  <p><strong>${h.name}</strong> · Phone: ${h.phone} · Reg: ${h.license}</p>
+                  <p>Email: ${h.email} · Local property reservation confirmation.</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // 5. Bursa: Horizontal timeline strip + bottom detail cards
+        case 'fmt_bursa_timeline_strip':
+          return `
+            <div class="border border-slate-200 rounded-xl p-5">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <h2 class="text-lg font-extrabold" style="color:${h.accent}">${h.name}</h2>
+                    <p class="text-[11px] text-slate-500">${h.city} · ${h.tagline} · ${h.stars}</p>
+                  </div>
+                </div>
+                <div class="text-right text-xs">
+                  <span class="font-mono-code font-bold px-2.5 py-1 rounded" style="background:${h.softBg}; color:${h.accent}">${s.ref}</span>
+                  <p class="text-[11px] text-slate-400 mt-1">Issued: ${s.issued}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center rounded-lg p-3 mb-4 text-xs text-white" style="background:${h.accent}">
+                <div><span class="text-[10px] opacity-75 block">CHECK-IN</span><strong>${s.checkIn}</strong></div>
+                <div><span class="text-[10px] opacity-75 block">CHECK-OUT</span><strong>${s.checkOut}</strong></div>
+                <div><span class="text-[10px] opacity-75 block">DURATION</span><strong>${s.nightsText}</strong></div>
+                <div><span class="text-[10px] opacity-75 block">TOTAL USD</span><strong>${s.totalFmt}</strong></div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 items-center text-xs">
+                <img src="${s.photo}" onerror="${fb}" class="col-span-4 h-28 w-full object-cover rounded-lg border border-slate-200">
+                <div class="col-span-8 space-y-1.5">
+                  <p><strong>Guest:</strong> ${s.guest} · <strong>Passport:</strong> <span class="font-mono-code">${s.passport}</span></p>
+                  <p><strong>Room & Guests:</strong> ${s.room} · ${s.guests}</p>
+                  <p><strong>Rate Breakdown:</strong> ${s.rateFmt} per night × ${s.nights} nights = <strong>${s.totalFmt} USD</strong></p>
+                  <p class="text-[11px] text-slate-500">${h.address} · Tel: ${h.phone} · Reg: ${h.license}</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // 6. Konya: Formal memo header + structured tariff box
+        case 'fmt_konya_memo_ledger':
+          return `
+            <div class="border-l-4 pl-5 pr-2 py-2" style="border-color:${h.accent}">
+              <div class="flex justify-between items-start pb-3 mb-4 border-b border-slate-200">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-800">Local Accommodation Memo · ${h.city}</span>
+                    <h2 class="text-lg font-extrabold text-slate-900">${h.name}</h2>
+                    <p class="text-[11px] text-slate-500">${h.address} · ${h.phone}</p>
+                  </div>
+                </div>
+                <div class="text-right text-xs">
+                  <p class="font-bold text-slate-700">Ref: <span class="font-mono-code">${s.ref}</span></p>
+                  <p class="text-slate-400">Date: ${s.issued}</p>
+                  <p class="text-[11px] text-slate-500">Reg: ${h.license}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 mb-4 items-start text-xs">
+                <div class="col-span-7 space-y-1.5 border border-slate-200 rounded-lg p-3.5 bg-slate-50">
+                  <p><strong>Guest Name:</strong> ${s.guest}</p>
+                  <p><strong>Passport No:</strong> <span class="font-mono-code">${s.passport}</span></p>
+                  <p><strong>Check-In / Out:</strong> ${s.checkIn} to ${s.checkOut} (${s.nightsText})</p>
+                  <p><strong>Room / Guests:</strong> ${s.room} · ${s.guests}</p>
+                </div>
+                <div class="col-span-5 space-y-2">
+                  <img src="${s.photo}" onerror="${fb}" class="w-full h-24 object-cover rounded-lg border border-slate-200">
+                  <div class="rounded-lg p-2.5 text-right" style="background:${h.softBg}">
+                    <span class="text-[10px] text-slate-500 block">${s.rateFmt} × ${s.nights} nights</span>
+                    <strong class="text-sm font-extrabold" style="color:${h.accent}">Total: ${s.totalFmt} USD</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // 7. Izmir: Side-by-side summary card with accent border
+        case 'fmt_izmir_side_summary':
+          return `
+            <div class="rounded-xl border-2 p-5" style="border-color:${h.accent}">
+              <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-200">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">${h.name}</h2>
+                    <p class="text-[11px] text-slate-500">${h.city} · ${h.address}</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-mono-code font-extrabold px-2.5 py-1 rounded text-white" style="background:${h.accent}">${s.ref}</span>
+                  <p class="text-[11px] text-slate-400 mt-1">${s.issued} · ${h.stars}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 items-center text-xs">
+                <div class="col-span-7 space-y-2">
+                  <div class="p-3 rounded-lg" style="background:${h.softBg}">
+                    <p><strong>Guest:</strong> ${s.guest} (<span class="font-mono-code">${s.passport}</span>)</p>
+                    <p class="mt-1"><strong>Stay:</strong> ${s.checkIn} — ${s.checkOut} · <strong>${s.nightsText}</strong> · ${s.guests}</p>
+                    <p class="mt-1"><strong>Room:</strong> ${s.room}</p>
+                  </div>
+                  <div class="flex justify-between items-center px-3 py-2 border border-slate-200 rounded-lg">
+                    <span class="text-slate-600">${s.rateFmt} × ${s.nights} nights</span>
+                    <strong class="text-sm font-extrabold" style="color:${h.accent}">${s.totalFmt} USD</strong>
+                  </div>
+                </div>
+                <div class="col-span-5">
+                  <img src="${s.photo}" onerror="${fb}" class="w-full h-36 object-cover rounded-lg border border-slate-200">
+                  <p class="text-[10px] text-slate-400 mt-1 text-center">Tel: ${h.phone} · ${h.license}</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        // 8. Ankara: Double-line ledger sheet with bottom total bar
+        case 'fmt_ankara_ledger_footer':
+        default:
+          return `
+            <div class="border-y-4 py-4" style="border-color:${h.accent}">
+              <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-3">
+                  ${logo}
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${h.city} · ${h.tagline}</span>
+                    <h2 class="text-lg font-extrabold text-slate-900">${h.name}</h2>
+                    <p class="text-[11px] text-slate-500">${h.address} · Tel: ${h.phone}</p>
+                  </div>
+                </div>
+                <div class="text-right text-xs">
+                  <p class="font-mono-code font-bold text-slate-900">${s.ref}</p>
+                  <p class="text-slate-400">Issued: ${s.issued}</p>
+                  <p class="text-[11px] text-slate-500">Reg: ${h.license}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-4 mb-4 items-center">
+                <img src="${s.photo}" onerror="${fb}" class="col-span-4 h-28 w-full object-cover rounded border border-slate-200">
+                <div class="col-span-8 grid grid-cols-2 gap-2 text-xs">
+                  <div class="border border-slate-200 rounded p-2.5">
+                    <span class="text-[10px] text-slate-400 block">GUEST & PASSPORT</span>
+                    <strong>${s.guest}</strong>
+                    <span class="block font-mono-code text-slate-600">${s.passport}</span>
+                  </div>
+                  <div class="border border-slate-200 rounded p-2.5">
+                    <span class="text-[10px] text-slate-400 block">ROOM & OCCUPANTS</span>
+                    <strong>${s.room}</strong>
+                    <span class="block text-slate-600">${s.guests}</span>
+                  </div>
+                  <div class="border border-slate-200 rounded p-2.5">
+                    <span class="text-[10px] text-slate-400 block">CHECK-IN / OUT</span>
+                    <strong>${s.checkIn} → ${s.checkOut}</strong>
+                  </div>
+                  <div class="border border-slate-200 rounded p-2.5">
+                    <span class="text-[10px] text-slate-400 block">STAY LENGTH</span>
+                    <strong>${s.nightsText} (${s.rateFmt}/nt)</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-between items-center px-4 py-2.5 rounded text-white text-xs" style="background:${h.accent}">
+                <span>Confirmed Reservation · ${h.stars}</span>
+                <span class="text-sm font-extrabold">Total Amount: ${s.totalFmt} USD</span>
+              </div>
+            </div>
+          `;
+      }
+    }
+
+    function updatePreview() {
+      const s = getState();
+      document.getElementById('dynamic-sheet').innerHTML = renderUniqueReservationFormat(s);
+    }
+
+    function saveBookingToList() {
+      savedBookings.push({
+        hotelId: currentHotel.id,
+        city: currentHotel.city,
+        hotelName: currentHotel.name,
         guest: document.getElementById('inp-guest').value,
         passport: document.getElementById('inp-passport').value,
         checkIn: document.getElementById('inp-checkin').value,
         checkOut: document.getElementById('inp-checkout').value,
         issued: document.getElementById('inp-issued').value,
         room: document.getElementById('inp-room').value,
-        guestsCount: document.getElementById('inp-guests-count').value,
+        guests: document.getElementById('inp-guests').value,
         rate: document.getElementById('inp-rate').value,
         ref: document.getElementById('inp-ref').value,
-        photo: document.getElementById('inp-photo').value
-      };
-      savedTrips.push(entry);
-      renderSavedTrips();
+        photoUrl: document.getElementById('photo-url').value
+      });
+      renderSavedList();
     }
 
-    function loadTrip(idx) {
-      const item = savedTrips[idx];
-      if (!item) return;
-      const found = TURKEY_HOTELS.find(h => h.id === item.hotelId) || TURKEY_HOTELS[0];
-      activeHotel = found;
-      document.getElementById('selected-city-pill').textContent = found.city;
-      document.getElementById('inp-guest').value = item.guest;
-      document.getElementById('inp-passport').value = item.passport;
-      document.getElementById('inp-checkin').value = item.checkIn;
-      document.getElementById('inp-checkout').value = item.checkOut;
-      document.getElementById('inp-issued').value = item.issued;
-      document.getElementById('inp-room').value = item.room;
-      document.getElementById('inp-guests-count').value = item.guestsCount;
-      document.getElementById('inp-rate').value = item.rate;
-      document.getElementById('inp-ref').value = item.ref;
-      document.getElementById('inp-photo').value = item.photo;
-      renderHotels();
-      syncDocument();
+    function loadBooking(idx) {
+      const b = savedBookings[idx];
+      if (!b) return;
+      const found = PROPERTIES.find(p => p.id === b.hotelId) || PROPERTIES[0];
+      currentHotel = found;
+      document.getElementById('layout-badge').textContent = found.layoutLabel;
+      document.getElementById('inp-guest').value = b.guest;
+      document.getElementById('inp-passport').value = b.passport;
+      document.getElementById('inp-checkin').value = b.checkIn;
+      document.getElementById('inp-checkout').value = b.checkOut;
+      document.getElementById('inp-issued').value = b.issued;
+      document.getElementById('inp-room').value = b.room;
+      document.getElementById('inp-guests').value = b.guests;
+      document.getElementById('inp-rate').value = b.rate;
+      document.getElementById('inp-ref').value = b.ref;
+      document.getElementById('photo-url').value = b.photoUrl;
+      renderHotelList();
+      updatePreview();
     }
 
-    function renderSavedTrips() {
-      document.getElementById('trip-count').textContent = savedTrips.length;
-      const box = document.getElementById('trip-list');
-      if (savedTrips.length === 0) {
-        box.innerHTML = `<p class="text-xs text-slate-400 italic">No bookings saved yet. Use "+ Add to Trip List" for multi-city stays.</p>`;
+    function renderSavedList() {
+      document.getElementById('saved-count').textContent = savedBookings.length;
+      const box = document.getElementById('saved-list');
+      if (savedBookings.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-400 italic">No bookings saved yet.</p>`;
         return;
       }
-      box.innerHTML = savedTrips.map((item, idx) => `
+      box.innerHTML = savedBookings.map((b, idx) => `
         <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
           <div class="min-w-0">
-            <p class="text-xs font-bold text-slate-800 truncate">${item.city} — ${item.hotelName}</p>
-            <p class="text-[11px] text-slate-500">${formatDisplayDate(item.checkIn)} to ${formatDisplayDate(item.checkOut)} · $${item.rate}/nt · Ref: ${item.ref}</p>
+            <p class="text-xs font-bold text-slate-800 truncate">${b.city} — ${b.hotelName}</p>
+            <p class="text-[11px] text-slate-500">${fmtDate(b.checkIn)} → ${fmtDate(b.checkOut)} · $${b.rate}/nt · ${b.ref}</p>
           </div>
-          <button type="button" onclick="loadTrip(${idx})" class="shrink-0 bg-[#0b1f3a] hover:bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1 rounded">
+          <button type="button" onclick="loadBooking(${idx})" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1 rounded">
             Load
           </button>
         </div>
       `).join('');
     }
 
-    renderHotels();
-    autoFillScenario();
+    renderHotelList();
+    randomizeRefAndDates();
   </script>
 </body>
 </html>
