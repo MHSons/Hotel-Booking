@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Turkiye Embassy Reservation Studio — 12 Properties (VIP to Budget Local)</title>
+  <title>Turkiye Embassy Reservation Studio — 24 Properties Across 12 Cities</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -84,9 +84,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-extrabold tracking-tight">Turkiye Embassy Reservation Studio</h1>
-            <span class="text-[10px] font-bold uppercase bg-slate-800 text-amber-300 border border-slate-700 px-2 py-0.5 rounded">12 Properties · VIP to Low-Cost Local</span>
+            <span class="text-[10px] font-bold uppercase bg-slate-800 text-amber-300 border border-slate-700 px-2 py-0.5 rounded">24 Properties · 12 Cities</span>
           </div>
-          <p class="text-[11px] text-slate-400">Different Layout & Barcode Position Per Property · QR + Barcode + Stamp · USD ($)</p>
+          <p class="text-[11px] text-slate-400">VIP, City, Local Konak & Low-Cost Local · Distinct Layouts & Barcode Positions · USD ($)</p>
         </div>
       </div>
 
@@ -110,20 +110,20 @@
     <!-- Left Controls Column -->
     <aside class="xl:col-span-5 space-y-4 no-print">
 
-      <!-- 1. Tier & City Filter + Property Selector -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Select Property (12 Options)</h2>
+      <!-- 1. Search, Tier & City Filter + Property Selector -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Select Property (<span id="visible-count">24</span> of 24)</h2>
           <div class="flex items-center gap-1.5">
             <select id="tier-filter" onchange="renderHotelList()" class="border border-slate-300 rounded-md px-2 py-1 text-xs font-bold text-slate-700 bg-slate-50">
-              <option value="ALL">All Tiers (12)</option>
+              <option value="ALL">All Tiers (24)</option>
               <option value="VIP">VIP / Luxury</option>
               <option value="CITY">City Hotel</option>
               <option value="LOCAL">Local Konak</option>
               <option value="BUDGET">Low-Cost Local</option>
             </select>
             <select id="city-filter" onchange="renderHotelList()" class="border border-slate-300 rounded-md px-2 py-1 text-xs font-bold text-slate-700 bg-slate-50">
-              <option value="ALL">All Cities</option>
+              <option value="ALL">All 12 Cities</option>
               <option value="Istanbul">Istanbul</option>
               <option value="Cappadocia">Cappadocia</option>
               <option value="Antalya">Antalya</option>
@@ -132,18 +132,24 @@
               <option value="Konya">Konya</option>
               <option value="Izmir">Izmir</option>
               <option value="Ankara">Ankara</option>
+              <option value="Bodrum">Bodrum</option>
+              <option value="Fethiye">Fethiye</option>
+              <option value="Gaziantep">Gaziantep</option>
+              <option value="Pamukkale">Pamukkale</option>
             </select>
           </div>
         </div>
 
-        <div id="hotel-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[290px] overflow-y-auto pr-1"></div>
+        <input id="hotel-search" type="text" placeholder="Search hotel name, district, or city..." oninput="renderHotelList()" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-slate-500">
+
+        <div id="hotel-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[300px] overflow-y-auto pr-1"></div>
       </div>
 
       <!-- 2. Logo & Photo Settings -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">2. Logo & Property Photo</h2>
-          <span id="layout-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 truncate max-w-[210px]">Barcode: Top-Right</span>
+          <span id="layout-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 truncate max-w-[220px]">VIP · Barcode Top-Right</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -293,8 +299,9 @@
   </main>
 
   <script>
-    // 12 properties across VIP, City, Local Konak, and Low-Cost Budget Local tiers, each with a different layout & barcode position
+    // 24 properties across 12 Turkish cities (VIP, City, Local Konak, Low-Cost Local)
     const PROPERTIES = [
+      // ISTANBUL (3)
       {
         id: 'ist-vip',
         layoutId: 'fmt_01_vip_top_right_barcode',
@@ -303,7 +310,6 @@
         tierBadge: 'VIP LUXURY',
         city: 'Istanbul',
         name: 'Ciragan & Bosphorus Palace VIP Suites',
-        tagline: 'Luxury Bosphorus Waterfront · Besiktas',
         stars: '★★★★★ VIP',
         rate: 145,
         accent: '#0f294a',
@@ -316,6 +322,25 @@
         img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'
       },
       {
+        id: 'ist-city',
+        layoutId: 'fmt_10_city_top_center',
+        layoutLabel: 'City Hotel · Top Center Barcode',
+        tier: 'CITY',
+        tierBadge: 'CITY HOTEL',
+        city: 'Istanbul',
+        name: 'Sura Hagia Sophia & Sultanahmet Hotel',
+        stars: '★★★★★',
+        rate: 72,
+        accent: '#1d4ed8',
+        softBg: '#eff6ff',
+        phone: '+90 212 522 32 00',
+        email: 'reservations@surahotels.com',
+        license: 'TR-34-12904',
+        taxId: 'TR-VKN-7820194821',
+        address: 'Alemdar Mah. Ticarethane Sok. No: 10, Sultanahmet, Fatih, 34122 Istanbul, Turkiye',
+        img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80'
+      },
+      {
         id: 'ist-budget',
         layoutId: 'fmt_02_budget_bottom_left_barcode',
         layoutLabel: 'Low-Cost Local · Barcode Bottom-Left',
@@ -323,7 +348,6 @@
         tierBadge: 'LOW-COST LOCAL',
         city: 'Istanbul',
         name: 'Aksaray & Laleli Budget Local Guesthouse',
-        tagline: 'Economy Local Room Stay · Fatih',
         stars: '★★☆☆☆',
         rate: 24,
         accent: '#334155',
@@ -335,6 +359,8 @@
         address: 'Mesihpasa Cad. Ordu Sok. No: 14, Aksaray, Fatih, 34096 Istanbul, Turkiye',
         img: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=700&q=80'
       },
+
+      // CAPPADOCIA (2)
       {
         id: 'cap-local',
         layoutId: 'fmt_03_local_top_left_barcode',
@@ -343,7 +369,6 @@
         tierBadge: 'LOCAL KONAK',
         city: 'Cappadocia',
         name: 'Sultan Cave Suites Goreme',
-        tagline: 'Traditional Local Cave House · Goreme',
         stars: '★★★★☆',
         rate: 74,
         accent: '#7c2d12',
@@ -363,7 +388,6 @@
         tierBadge: 'ECONOMY STAY',
         city: 'Cappadocia',
         name: 'Urgup & Goreme Cheap Local Hostel',
-        tagline: 'Budget Traveler Local Rooms · Nevsehir',
         stars: '★★☆☆☆',
         rate: 21,
         accent: '#9a3412',
@@ -375,6 +399,8 @@
         address: 'Isali Gaferli Avcilar Mah. No: 27, Goreme, 50180 Nevsehir, Turkiye',
         img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80'
       },
+
+      // ANTALYA (2)
       {
         id: 'ant-vip',
         layoutId: 'fmt_05_vip_corner_bottom_right',
@@ -383,7 +409,6 @@
         tierBadge: 'VIP RESORT',
         city: 'Antalya',
         name: 'Mardan & Lara Grand VIP Resort',
-        tagline: 'Exclusive Coastal Suite · Muratpasa',
         stars: '★★★★★ VIP',
         rate: 130,
         accent: '#0f766e',
@@ -396,6 +421,27 @@
         img: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80'
       },
       {
+        id: 'ant-budget',
+        layoutId: 'fmt_12_budget_bottom_right_box',
+        layoutLabel: 'Low-Cost Local · Bottom-Right Barcode',
+        tier: 'BUDGET',
+        tierBadge: 'BUDGET LOCAL',
+        city: 'Antalya',
+        name: 'Kaleici Old Town Economy Pansiyon',
+        stars: '★★☆☆☆',
+        rate: 23,
+        accent: '#115e59',
+        softBg: '#ccfbf1',
+        phone: '+90 242 247 18 33',
+        email: 'stay@kaleicipansiyon.tr',
+        license: 'TR-07-65219',
+        taxId: 'TR-VKN-0788291034',
+        address: 'Kilincarslan Mah. Hesapci Sok. No: 19, Muratpasa, 07100 Antalya, Turkiye',
+        img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // TRABZON (2)
+      {
         id: 'trab-local',
         layoutId: 'fmt_06_local_middle_bar',
         layoutLabel: 'Local Konak · Center Strip Barcode',
@@ -403,7 +449,6 @@
         tierBadge: 'LOCAL KONAK',
         city: 'Trabzon',
         name: 'Karadeniz Local Konak & Stay',
-        tagline: 'Black Sea Highland Local House · Ortahisar',
         stars: '★★★★☆',
         rate: 48,
         accent: '#14532d',
@@ -423,7 +468,6 @@
         tierBadge: 'LOW-COST LOCAL',
         city: 'Trabzon',
         name: 'Meydan Local Pansiyon & Rooms',
-        tagline: 'Low-Expense Local Guesthouse · Trabzon',
         stars: '★★☆☆☆',
         rate: 19,
         accent: '#166534',
@@ -432,9 +476,11 @@
         email: 'info@meydanpansiyon.tr',
         license: 'TR-61-88319',
         taxId: 'TR-VKN-6177281930',
-        address: 'Carsi Mah. Maraş Cad. No: 63, Ortahisar, 61100 Trabzon, Turkiye',
+        address: 'Carsi Mah. Maras Cad. No: 63, Ortahisar, 61100 Trabzon, Turkiye',
         img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80'
       },
+
+      // BURSA (2)
       {
         id: 'bursa-local',
         layoutId: 'fmt_08_local_bottom_center',
@@ -443,7 +489,6 @@
         tierBadge: 'LOCAL THERMAL',
         city: 'Bursa',
         name: 'Almira Thermal & City Hotel',
-        tagline: 'Ottoman Capital Thermal Stay · Osmangazi',
         stars: '★★★★★',
         rate: 59,
         accent: '#312e81',
@@ -456,6 +501,46 @@
         img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80'
       },
       {
+        id: 'bursa-budget',
+        layoutId: 'fmt_09_budget_corner_bottom_left',
+        layoutLabel: 'Low-Cost Local · Corner Bottom-Left',
+        tier: 'BUDGET',
+        tierBadge: 'ECONOMY ROOMS',
+        city: 'Bursa',
+        name: 'Ulucami & Heykel Local Budget Inn',
+        stars: '★★☆☆☆',
+        rate: 22,
+        accent: '#3730a3',
+        softBg: '#e0e7ff',
+        phone: '+90 224 221 90 15',
+        email: 'desk@ulucamibudget.tr',
+        license: 'TR-16-54012',
+        taxId: 'TR-VKN-1655019283',
+        address: 'Nalbantoglu Mah. Ataturk Cad. No: 41, Osmangazi, 16010 Bursa, Turkiye',
+        img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // KONYA (2)
+      {
+        id: 'konya-local',
+        layoutId: 'fmt_03_local_top_left_barcode',
+        layoutLabel: 'Local Konak · Barcode Top-Left',
+        tier: 'LOCAL',
+        tierBadge: 'LOCAL KONAK',
+        city: 'Konya',
+        name: 'Seljuk Heritage Local Boutique Hotel',
+        stars: '★★★★☆',
+        rate: 46,
+        accent: '#78350f',
+        softBg: '#fef3c7',
+        phone: '+90 332 351 77 10',
+        email: 'stay@seljukheritage.tr',
+        license: 'TR-42-11902',
+        taxId: 'TR-VKN-4299102837',
+        address: 'Aziziye Mah. Mevlana Cad. No: 28, Karatay, 42030 Konya, Turkiye',
+        img: 'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
         id: 'konya-budget',
         layoutId: 'fmt_09_budget_corner_bottom_left',
         layoutLabel: 'Low-Cost Local · Corner Bottom-Left',
@@ -463,7 +548,6 @@
         tierBadge: 'BUDGET LOCAL',
         city: 'Konya',
         name: 'Mevlana Bazaar Cheap Local Stay',
-        tagline: 'Economical Local Rooms · Selcuklu',
         stars: '★★☆☆☆',
         rate: 20,
         accent: '#713f12',
@@ -475,6 +559,8 @@
         address: 'Aziziye Mah. Nalcacili Cad. No: 32, Selcuklu, 42060 Konya, Turkiye',
         img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80'
       },
+
+      // IZMIR (2)
       {
         id: 'izmir-city',
         layoutId: 'fmt_10_city_top_center',
@@ -483,7 +569,6 @@
         tierBadge: 'CITY HOTEL',
         city: 'Izmir',
         name: 'Swissotel Buyuk Efes Izmir',
-        tagline: 'Aegean Kordon & Alsancak · Konak',
         stars: '★★★★★',
         rate: 70,
         accent: '#881337',
@@ -496,6 +581,27 @@
         img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80'
       },
       {
+        id: 'izmir-budget',
+        layoutId: 'fmt_07_budget_corner_top_left',
+        layoutLabel: 'Low-Cost Local · Corner Top-Left',
+        tier: 'BUDGET',
+        tierBadge: 'LOW-COST LOCAL',
+        city: 'Izmir',
+        name: 'Basmane Station Economy Local Hotel',
+        stars: '★★☆☆☆',
+        rate: 23,
+        accent: '#9f1239',
+        softBg: '#ffe4e6',
+        phone: '+90 232 484 11 90',
+        email: 'desk@basmanebudget.tr',
+        license: 'TR-35-77210',
+        taxId: 'TR-VKN-3590192834',
+        address: 'Anafartalar Cad. No: 214, Basmane, Konak, 35240 Izmir, Turkiye',
+        img: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // ANKARA (2)
+      {
         id: 'ank-city',
         layoutId: 'fmt_11_city_right_column',
         layoutLabel: 'City Hotel · Right-Side Barcode',
@@ -503,7 +609,6 @@
         tierBadge: 'CITY HOTEL',
         city: 'Ankara',
         name: 'Latanya Hotel Kavaklidere',
-        tagline: 'Central District Stay · Cankaya',
         stars: '★★★★★',
         rate: 56,
         accent: '#1e293b',
@@ -523,7 +628,6 @@
         tierBadge: 'LOW-COST LOCAL',
         city: 'Ankara',
         name: 'Kizilay & Ulus Local Budget Rooms',
-        tagline: 'Low-Cost City Center Guesthouse · Ankara',
         stars: '★★☆☆☆',
         rate: 22,
         accent: '#475569',
@@ -534,6 +638,147 @@
         taxId: 'TR-VKN-0688192031',
         address: 'Anafartalar Cad. No: 54, Ulus, Altindag, 06050 Ankara, Turkiye',
         img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // BODRUM (2)
+      {
+        id: 'bod-vip',
+        layoutId: 'fmt_01_vip_top_right_barcode',
+        layoutLabel: 'VIP Marina · Barcode Top-Right',
+        tier: 'VIP',
+        tierBadge: 'VIP MARINA',
+        city: 'Bodrum',
+        name: 'Yalikavak Marina & Aegean VIP Suites',
+        stars: '★★★★★ VIP',
+        rate: 155,
+        accent: '#0369a1',
+        softBg: '#f0f9ff',
+        phone: '+90 252 385 44 00',
+        email: 'vip@bodrummarinasuites.tr',
+        license: 'TR-48-20914',
+        taxId: 'TR-VKN-4801928374',
+        address: 'Cokertme Cad. Marina No: 8, Yalikavak, 48990 Bodrum, Mugla, Turkiye',
+        img: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'bod-budget',
+        layoutId: 'fmt_04_budget_corner_top_right',
+        layoutLabel: 'Low-Cost Local · Corner Top-Right',
+        tier: 'BUDGET',
+        tierBadge: 'BUDGET LOCAL',
+        city: 'Bodrum',
+        name: 'Gumbet & Bodrum Center Local Pansiyon',
+        stars: '★★☆☆☆',
+        rate: 25,
+        accent: '#075985',
+        softBg: '#e0f2fe',
+        phone: '+90 252 316 40 22',
+        email: 'stay@bodrumpansiyon.tr',
+        license: 'TR-48-81203',
+        taxId: 'TR-VKN-4899182734',
+        address: 'Carsı Mah. Neyzen Tevfik Cad. No: 66, 48400 Bodrum, Mugla, Turkiye',
+        img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // FETHIYE (2)
+      {
+        id: 'fet-local',
+        layoutId: 'fmt_08_local_bottom_center',
+        layoutLabel: 'Local Bay · Bottom Center Barcode',
+        tier: 'LOCAL',
+        tierBadge: 'LOCAL BAY HOTEL',
+        city: 'Fethiye',
+        name: 'Oludeniz & Calis Beach Local Konak',
+        stars: '★★★★☆',
+        rate: 52,
+        accent: '#047857',
+        softBg: '#ecfdf5',
+        phone: '+90 252 614 33 10',
+        email: 'res@fethiyekonak.tr',
+        license: 'TR-48-31094',
+        taxId: 'TR-VKN-4810293847',
+        address: 'Foca Mah. Baris Manco Bulvari No: 12, 48300 Fethiye, Mugla, Turkiye',
+        img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'fet-budget',
+        layoutId: 'fmt_02_budget_bottom_left_barcode',
+        layoutLabel: 'Low-Cost Local · Barcode Bottom-Left',
+        tier: 'BUDGET',
+        tierBadge: 'LOW-COST LOCAL',
+        city: 'Fethiye',
+        name: 'Paspatur Old Town Budget Rooms',
+        stars: '★★☆☆☆',
+        rate: 21,
+        accent: '#065f46',
+        softBg: '#d1fae5',
+        phone: '+90 252 612 88 45',
+        email: 'desk@paspaturbudget.tr',
+        license: 'TR-48-90418',
+        taxId: 'TR-VKN-4877192034',
+        address: 'Cumhuriyet Mah. Carsi Cad. No: 19, 48300 Fethiye, Mugla, Turkiye',
+        img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // GAZIANTEP (2)
+      {
+        id: 'gaz-local',
+        layoutId: 'fmt_06_local_middle_bar',
+        layoutLabel: 'Local Konak · Center Strip Barcode',
+        tier: 'LOCAL',
+        tierBadge: 'LOCAL KONAK',
+        city: 'Gaziantep',
+        name: 'Anatolia Stone Mansion & Local Konak',
+        stars: '★★★★☆',
+        rate: 44,
+        accent: '#b45309',
+        softBg: '#fffbeb',
+        phone: '+90 342 230 55 12',
+        email: 'stay@antepkonak.tr',
+        license: 'TR-27-14029',
+        taxId: 'TR-VKN-2701928374',
+        address: 'Bey Mah. Hanifioglu Sok. No: 16, Sahinbey, 27010 Gaziantep, Turkiye',
+        img: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'gaz-budget',
+        layoutId: 'fmt_11_city_right_column',
+        layoutLabel: 'Low-Cost Local · Right-Side Barcode',
+        tier: 'BUDGET',
+        tierBadge: 'ECONOMY STAY',
+        city: 'Gaziantep',
+        name: 'Suburcu Local Guesthouse & Rooms',
+        stars: '★★☆☆☆',
+        rate: 18,
+        accent: '#92400e',
+        softBg: '#fef3c7',
+        phone: '+90 342 220 19 40',
+        email: 'rooms@suburcubudget.tr',
+        license: 'TR-27-60912',
+        taxId: 'TR-VKN-2788192034',
+        address: 'Karagoz Mah. Suburcu Cad. No: 45, Sahinbey, 27010 Gaziantep, Turkiye',
+        img: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=700&q=80'
+      },
+
+      // PAMUKKALE (1)
+      {
+        id: 'pam-budget',
+        layoutId: 'fmt_05_vip_corner_bottom_right',
+        layoutLabel: 'Local Thermal · Corner Bottom-Right',
+        tier: 'BUDGET',
+        tierBadge: 'LOW-COST THERMAL',
+        city: 'Pamukkale',
+        name: 'Hierapolis & Travertine Local Pansiyon',
+        stars: '★★★☆☆',
+        rate: 26,
+        accent: '#4338ca',
+        softBg: '#eef2ff',
+        phone: '+90 258 272 21 88',
+        email: 'stay@pamukkalepansiyon.tr',
+        license: 'TR-20-33109',
+        taxId: 'TR-VKN-2019283746',
+        address: 'Pamukkale Mah. Mehmet Akif Ersoy Bulvari No: 22, 20190 Pamukkale, Denizli, Turkiye',
+        img: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80'
       }
     ];
 
@@ -621,7 +866,7 @@
       return `<div class="${sizeClass} rounded-lg flex items-center justify-center font-extrabold text-white text-sm shrink-0 shadow-sm" style="background-color:${currentHotel.accent}">${initials}</div>`;
     }
 
-    function barcodeBoxHtml(compact = false) {
+    function barcodeBoxHtml(compact = true) {
       const hVal = compact ? 30 : 38;
       const wVal = compact ? 1.15 : 1.35;
       return `
@@ -631,7 +876,7 @@
       `;
     }
 
-    function qrBoxHtml(size = 70) {
+    function qrBoxHtml(size = 64) {
       return `
         <div class="p-1.5 bg-white border border-slate-300 rounded-md shrink-0">
           <div class="qr-target" data-qsize="${size}"></div>
@@ -717,7 +962,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[10px] text-slate-600 space-y-1">
           <p class="font-extrabold text-slate-800 uppercase tracking-wider text-[10px]">Embassy / Consular Reservation Terms & Verification</p>
           <p>• Confirmed stay at <strong>${h.name}</strong> (${h.city}, Turkiye) · Ref: <strong>${s.ref}</strong> · PIN: <strong>${s.pin}</strong> · Check-in 14:00 / Check-out 12:00.</p>
-          <p>• Valid passport matching <strong>${s.guest}</strong> (${s.passport}) required · ${s.policy} · Reg: <strong>${h.license}</strong> · Tel: <strong>${h.phone}</strong>.</p>
+          <p>• Valid passport matching <strong>${s.guest}</strong> (${s.passport}) required · ${s.policy} · Reg: <strong>${h.license}</strong> · Tel: <strong>${h.phone}</strong> · Email: <strong>${h.email}</strong>.</p>
         </div>
       `;
     }
@@ -766,14 +1011,12 @@
       `;
     }
 
-    // 12 distinct formats with barcode in top-right, bottom-left, top-left, corner, center, right column, etc.
     function renderFormat(s) {
       const h = currentHotel;
       const logo = getLogoHtml('w-12 h-12');
       const fb = "this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80'";
 
       switch (h.layoutId) {
-        // #1: Barcode Top-Right Corner
         case 'fmt_01_vip_top_right_barcode':
           return `
             <div class="space-y-4">
@@ -804,7 +1047,6 @@
             </div>
           `;
 
-        // #2: Barcode Bottom-Left
         case 'fmt_02_budget_bottom_left_barcode':
           return `
             <div class="space-y-4">
@@ -835,7 +1077,6 @@
             </div>
           `;
 
-        // #3: Barcode Top-Left Corner
         case 'fmt_03_local_top_left_barcode':
           return `
             <div class="space-y-4" style="border-top:4px solid ${h.accent}; padding-top:12px;">
@@ -869,7 +1110,6 @@
             </div>
           `;
 
-        // #4: Barcode Corner Top-Right Badge
         case 'fmt_04_budget_corner_top_right':
           return `
             <div class="space-y-4 border-2 border-dashed rounded-xl p-5" style="border-color:${h.accent}">
@@ -900,7 +1140,6 @@
             </div>
           `;
 
-        // #5: Barcode Corner Bottom-Right
         case 'fmt_05_vip_corner_bottom_right':
           return `
             <div class="space-y-4">
@@ -927,11 +1166,10 @@
             </div>
             <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-200">
               <div class="flex items-center gap-2.5">${qrBoxHtml(66)}${stampBoxHtml(s)}</div>
-              <div class="text-right">${barcodeBoxHtml(true)}<p class="text-[9px] font-mono-code text-slate-400 mt-0.5">BOTTOM-RIGHT BARCODE</p></div>
+              <div class="text-right">${barcodeBoxHtml(true)}</div>
             </div>
           `;
 
-        // #6: Barcode in Middle Strip Between Guest Info & Tariff
         case 'fmt_06_local_middle_bar':
           return `
             <div class="space-y-3.5">
@@ -954,7 +1192,7 @@
                 <img src="${s.photo}" onerror="${fb}" class="col-span-4 h-32 w-full object-cover rounded-lg border border-slate-200">
               </div>
               <div class="flex items-center justify-between rounded-lg px-4 py-2" style="background:${h.softBg}">
-                <span class="text-xs font-bold" style="color:${h.accent}">Reservation Scan Strip · ${h.city}</span>
+                <span class="text-xs font-bold" style="color:${h.accent}">Reservation Verification Strip · ${h.city}</span>
                 ${barcodeBoxHtml(true)}
               </div>
               ${tariffTableHtml(s)}
@@ -966,7 +1204,6 @@
             </div>
           `;
 
-        // #7: Barcode Corner Top-Left Box
         case 'fmt_07_budget_corner_top_left':
           return `
             <div class="space-y-4">
@@ -994,7 +1231,6 @@
             </div>
           `;
 
-        // #8: Barcode Bottom Center
         case 'fmt_08_local_bottom_center':
           return `
             <div class="space-y-4">
@@ -1025,7 +1261,6 @@
             </div>
           `;
 
-        // #9: Barcode Corner Bottom-Left
         case 'fmt_09_budget_corner_bottom_left':
           return `
             <div class="space-y-4 border-l-4 pl-5" style="border-color:${h.accent}">
@@ -1056,7 +1291,6 @@
             </div>
           `;
 
-        // #10: Barcode Top Center
         case 'fmt_10_city_top_center':
           return `
             <div class="space-y-4">
@@ -1088,7 +1322,6 @@
             </div>
           `;
 
-        // #11: Barcode Right Column Panel
         case 'fmt_11_city_right_column':
           return `
             <div class="grid grid-cols-12 gap-4 h-full">
@@ -1121,7 +1354,6 @@
             </div>
           `;
 
-        // #12: Barcode Bottom-Right Box
         case 'fmt_12_budget_bottom_right_box':
         default:
           return `
@@ -1198,13 +1430,16 @@
     function renderHotelList() {
       const tierFilter = document.getElementById('tier-filter').value;
       const cityFilter = document.getElementById('city-filter').value;
+      const query = (document.getElementById('hotel-search').value || '').trim().toLowerCase();
 
       const filtered = PROPERTIES.filter(p => {
         const matchTier = tierFilter === 'ALL' || p.tier === tierFilter;
         const matchCity = cityFilter === 'ALL' || p.city === cityFilter;
-        return matchTier && matchCity;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.city.toLowerCase().includes(query) || p.address.toLowerCase().includes(query);
+        return matchTier && matchCity && matchQuery;
       });
 
+      document.getElementById('visible-count').textContent = filtered.length;
       const box = document.getElementById('hotel-list');
       if (filtered.length === 0) {
         box.innerHTML = `<p class="col-span-2 text-xs text-slate-400 italic py-3 text-center">No property matches this filter.</p>`;
